@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ETO Holiday Trivia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+  --bg1: #d6eefe;
+  --bg2: #f6fbff;
+  --ink: #15324a;
+  --muted: #48667f;
+  --card: #ffffff;
+  --line: #c9deee;
+  --ice: #e8f4fc;
+  --berry: #c8283c;
+  --berry-dark: #9f1d2f;
+  --pine: #13694b;
+  --pine-soft: #dcf3e7;
+  --gold: #f2b134;
+  --gold-soft: #fff2cf;
+  --wrong-ink: #9b1c2d;
+  --wrong-soft: #ffe3e6;
+  --flake: #8cc6ee;
+  --bank: #ffffff;
+  --bank-line: #cfe3f2;
+  --shadow: 0 12px 30px rgba(21, 50, 74, 0.13);
+  --focus: #0b63c6;
+  --wire: #2f6b52;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg1: #091a2d;
+    --bg2: #14344f;
+    --ink: #eaf4ff;
+    --muted: #a9c2d8;
+    --card: #15293f;
+    --line: #2d4b69;
+    --ice: #1b3551;
+    --pine: #4cc796;
+    --pine-soft: #123b2d;
+    --gold: #f5bd48;
+    --gold-soft: #41371a;
+    --wrong-ink: #ff9aa7;
+    --wrong-soft: #47202b;
+    --flake: #ffffff;
+    --bank: #dcecf8;
+    --bank-line: #a9c4da;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --focus: #7cc4ff;
+    --wire: #5fae8f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg1: #091a2d;
+  --bg2: #14344f;
+  --ink: #eaf4ff;
+  --muted: #a9c2d8;
+  --card: #15293f;
+  --line: #2d4b69;
+  --ice: #1b3551;
+  --pine: #4cc796;
+  --pine-soft: #123b2d;
+  --gold: #f5bd48;
+  --gold-soft: #41371a;
+  --wrong-ink: #ff9aa7;
+  --wrong-soft: #47202b;
+  --flake: #ffffff;
+  --bank: #dcecf8;
+  --bank-line: #a9c4da;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --focus: #7cc4ff;
+  --wire: #5fae8f;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg2);
+  background-image: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 70%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+h1, h2, h3, .display { font-family: "Fredoka", "Trebuchet MS", "Segoe UI Rounded", system-ui, sans-serif; margin: 0; line-height: 1.15; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Festive effects layers ---------- */
+#snow, #fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#snow { z-index: 1; }
+#fx { z-index: 60; }
+.flake {
+  position: absolute; top: -8vh; color: var(--flake); line-height: 1;
+  animation: fall linear infinite; will-change: transform;
+}
+@keyframes fall {
+  from { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+  to   { transform: translate3d(var(--drift, 20px), 112vh, 0) rotate(300deg); }
+}
+.bit {
+  position: fixed; width: 9px; height: 13px; border-radius: 2px; opacity: 0;
+  animation: confetti 1.35s cubic-bezier(.15,.7,.3,1) forwards;
+}
+@keyframes confetti {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 190px)) rotate(var(--rot)); }
+}
+
+/* ---------- Light garland ---------- */
+.garland { position: relative; height: 34px; margin: 0 -8px; overflow: hidden; z-index: 2; }
+.garland::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 14px;
+  border-top: 2px solid var(--wire); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.garland ul { list-style: none; margin: 0; padding: 0 6px; display: flex; justify-content: space-between; position: relative; }
+.garland li {
+  width: 12px; height: 17px; border-radius: 50% 50% 55% 55%; margin-top: 10px;
+  background: var(--c); box-shadow: 0 0 10px 2px var(--c);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.garland li:nth-child(4n+1) { --c: #ff4d63; margin-top: 8px; }
+.garland li:nth-child(4n+2) { --c: #ffc83d; margin-top: 12px; animation-delay: .6s; }
+.garland li:nth-child(4n+3) { --c: #3fd08f; margin-top: 12px; animation-delay: 1.2s; }
+.garland li:nth-child(4n+4) { --c: #5cc0ff; margin-top: 8px; animation-delay: 1.8s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* ---------- Layout ---------- */
+.wrap { position: relative; z-index: 3; max-width: 780px; margin: 0 auto; padding: 0 16px 28px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 2px 12px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.brand .display { font-size: clamp(1.15rem, 4.6vw, 1.5rem); font-weight: 700; }
+.score-pill {
+  flex: none; display: flex; align-items: baseline; gap: 6px;
+  background: var(--card); border: 2px solid var(--gold); border-radius: 999px;
+  padding: 5px 16px; box-shadow: var(--shadow); font-family: "Fredoka", system-ui, sans-serif; font-weight: 600;
+}
+.score-pill b { font-size: 1.35rem; color: var(--berry); }
+.card {
+  background: var(--card); border: 2px solid var(--line); border-radius: 26px;
+  padding: clamp(18px, 4.5vw, 32px); box-shadow: var(--shadow);
+}
+.rise { animation: rise .4s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 1.08rem "Fredoka", system-ui, sans-serif; letter-spacing: .01em;
+  padding: 13px 26px; min-height: 50px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--berry); color: #fff; box-shadow: 0 5px 0 var(--berry-dark);
+  transition: transform .1s ease, box-shadow .1s ease, filter .15s ease;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--berry-dark); }
+.btn:disabled { background: var(--line); color: var(--muted); box-shadow: none; cursor: not-allowed; }
+.btn.green { background: var(--pine); box-shadow: 0 5px 0 rgba(0,0,0,.28); color: #fff; }
+:root[data-theme="dark"] .btn.green { color: #07281d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.green { color: #07281d; } }
+.btn.hint {
+  background: var(--gold-soft); color: var(--ink); border: 2px solid var(--gold);
+  box-shadow: 0 4px 0 var(--gold); min-height: 44px; padding: 9px 20px; font-size: 1rem;
+}
+.btn.hint:disabled { background: var(--ice); border-color: var(--line); color: var(--muted); box-shadow: none; }
+.btn.wide { width: 100%; }
+
+/* ---------- Start screen ---------- */
+.hero { text-align: center; padding-top: 6px; }
+.hero-art { position: relative; width: 170px; height: 170px; margin: 0 auto 6px; }
+.hero-tree { width: 100%; height: 100%; transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(0,0,0,.15)); }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.spark { position: absolute; color: var(--gold); font-size: 1.4rem; animation: twinkle 2s ease-in-out infinite; }
+.spark.s1 { top: 6px; left: 8px; }
+.spark.s2 { top: 30px; right: 0; animation-delay: .7s; font-size: 1.1rem; }
+.spark.s3 { bottom: 38px; left: -6px; animation-delay: 1.3s; font-size: 1rem; }
+.hero h1 { font-size: clamp(2rem, 8.5vw, 3.1rem); font-weight: 700; color: var(--berry); }
+.hero p.lead { max-width: 34em; margin: 12px auto 22px; font-size: 1.1rem; color: var(--muted); }
+.how { display: grid; gap: 10px; margin: 0 auto 26px; padding: 0; list-style: none; max-width: 30em; text-align: left; }
+.how li { display: flex; align-items: center; gap: 12px; background: var(--ice); border-radius: 16px; padding: 10px 14px; font-weight: 600; }
+.how svg { width: 34px; height: 34px; flex: none; }
+
+/* ---------- Game screen ---------- */
+.progress { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 20px; }
+.progress .meta { display: flex; flex-direction: column; font-weight: 700; }
+.progress .meta .display { font-size: 1.15rem; }
+.progress .meta span:last-child { color: var(--muted); font-size: .92rem; font-weight: 600; }
+.baubles { display: flex; gap: 12px; list-style: none; margin: 0; padding: 8px 0 0; }
+.bauble {
+  position: relative; width: 32px; height: 32px; border-radius: 50%;
+  border: 3px dashed var(--line); display: grid; place-items: center;
+  font: 700 .85rem "Fredoka", system-ui, sans-serif; color: #fff;
+}
+.bauble::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 10px; height: 8px; transform: translateX(-50%);
+  background: var(--gold); border-radius: 3px 3px 0 0; opacity: .75;
+}
+.bauble.current { border: 3px solid var(--gold); background: var(--gold-soft); animation: pulse 1.6s ease-in-out infinite; }
+.bauble.current::before { opacity: 1; }
+.bauble.right { border: 3px solid #14653f; background: #1f8a5b; animation: pop .5s ease-out; }
+.bauble.miss { border: 3px solid var(--berry-dark); background: var(--berry); animation: pop .5s ease-out; }
+.bauble.right::before, .bauble.miss::before { opacity: 1; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(242,177,52,.55); } 50% { box-shadow: 0 0 0 8px rgba(242,177,52,0); } }
+@keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+.question { font-size: clamp(1.25rem, 4.6vw, 1.7rem); font-weight: 600; margin-bottom: 18px; outline: none; }
+.options { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 18px; }
+@media (min-width: 700px) { .options { grid-template-columns: 1fr 1fr; } }
+.opt {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; text-align: left;
+  padding: 12px 14px; border: 2px solid var(--line); border-radius: 18px; background: var(--card);
+  color: var(--ink); font: 700 1rem/1.3 "Nunito", system-ui, sans-serif; cursor: pointer;
+  transition: transform .12s ease, border-color .12s ease, background .12s ease, box-shadow .12s ease;
+}
+.opt .tag {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold); color: #3b2600; font: 700 1rem "Fredoka", system-ui, sans-serif;
+}
+.opt .opt-text { flex: 1; overflow-wrap: anywhere; }
+.opt .mark { flex: none; font: 700 1.3rem "Fredoka", system-ui, sans-serif; width: 1.4rem; text-align: center; }
+.opt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); }
+.opt[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 3px rgba(242,177,52,.35); }
+.opt:disabled { cursor: default; color: var(--ink); }
+.opt.correct { border-color: var(--pine); background: var(--pine-soft); box-shadow: none; }
+.opt.correct .mark { color: var(--pine); }
+.opt.wrong { border-color: var(--berry); background: var(--wrong-soft); box-shadow: none; }
+.opt.wrong .mark { color: var(--wrong-ink); }
+.opt.dim { opacity: .62; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.hint-box {
+  margin: 0 0 16px; padding: 12px 16px; border-radius: 16px; border: 2px dashed var(--gold);
+  background: var(--gold-soft); font-weight: 600;
+}
+.hint-box b { font-family: "Fredoka", system-ui, sans-serif; }
+
+.feedback { margin-top: 20px; padding: 16px 18px; border-radius: 20px; border: 2px solid var(--line); animation: rise .35s ease-out both; }
+.feedback.good { background: var(--pine-soft); border-color: var(--pine); }
+.feedback.bad { background: var(--wrong-soft); border-color: var(--berry); }
+.fb-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.fb-icon { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 1.1rem "Fredoka", system-ui, sans-serif; color: #fff; flex: none; }
+.feedback.good .fb-icon { background: var(--pine); }
+:root[data-theme="dark"] .feedback.good .fb-icon { color: #07281d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .feedback.good .fb-icon { color: #07281d; } }
+.feedback.bad .fb-icon { background: var(--berry); }
+.fb-head h3 { font-size: 1.3rem; }
+.feedback p { margin: 6px 0; }
+.fb-answer { font-weight: 800; }
+.feedback a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.fb-gift { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 2px dotted var(--line); font-weight: 700; }
+.fb-gift svg { width: 64px; height: 64px; flex: none; animation: gift-in .8s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes gift-in { 0% { transform: scale(0) rotate(-40deg); } 70% { transform: scale(1.2) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+.next-row { margin-top: 16px; display: flex; justify-content: flex-end; }
+.shake { animation: shake .45s ease; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
+
+/* ---------- Gift shelf ---------- */
+.shelf-card { margin-top: 18px; padding: 14px 16px 16px; border-radius: 22px; background: var(--card); border: 2px solid var(--line); box-shadow: var(--shadow); }
+.shelf-card h2 { font-size: 1.05rem; margin-bottom: 10px; }
+.shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.slot {
+  aspect-ratio: 1; width: 100%; max-width: 88px; margin-inline: auto; border-radius: 18px;
+  border: 2px dashed var(--line); background: var(--ice); display: grid; place-items: center;
+}
+.slot svg { width: 74%; height: 74%; }
+.slot.filled { border: 2px solid var(--gold); background: var(--gold-soft); animation: pop .6s cubic-bezier(.2,1.4,.4,1); }
+
+/* ---------- Results ---------- */
+.result { text-align: center; }
+.result .big { font-size: clamp(3.4rem, 16vw, 5.5rem); font-weight: 700; color: var(--berry); line-height: 1; margin: 6px 0; }
+.result .big small { font-size: .5em; color: var(--muted); }
+.result h2 { font-size: clamp(1.5rem, 6vw, 2.1rem); }
+.result .msg { max-width: 30em; margin: 10px auto 18px; font-size: 1.1rem; color: var(--muted); }
+.result h3 { font-size: 1.1rem; margin: 6px 0 12px; }
+.prizes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 0 22px; padding: 0; list-style: none; }
+.prize {
+  width: min(108px, calc((100% - 24px) / 3)); padding: 10px 6px 8px; border-radius: 20px; background: var(--gold-soft); border: 2px solid var(--gold);
+  font-weight: 700; font-size: .88rem; line-height: 1.2; animation: gift-in .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+.prize svg { width: 62px; height: 62px; display: block; margin: 0 auto 4px; }
+.empty-note { color: var(--muted); font-weight: 600; margin: 0 0 22px; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+.result-actions a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+
+/* ---------- Footer scene ---------- */
+.foot { margin-top: 26px; text-align: center; font-size: .88rem; color: var(--muted); }
+.foot a { color: var(--ink); text-underline-offset: 3px; }
+.scene { position: relative; z-index: 2; margin-top: 8px; pointer-events: none; overflow: hidden; }
+.scene .row { display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding: 0 8px; margin-bottom: -14px; position: relative; z-index: 2; }
+.scene .row svg { flex: none; }
+.t1 { width: 54px; height: 54px; } .t2 { width: 84px; height: 84px; } .t3 { width: 112px; height: 112px; } .p1 { width: 40px; height: 40px; }
+.scene .bank { height: 52px; background: var(--bank); border-top: 3px solid var(--bank-line); border-radius: 50% 50% 0 0 / 100% 100% 0 0; position: relative; z-index: 3; margin: 0 -10px; }
+@media (max-width: 560px) { .scene .row .hide-sm { display: none; } }
+
+
+/* ---------- Gift unlock animation ---------- */
+.gwrap { position: relative; flex: none; width: 64px; height: 64px; display: block; }
+.gwrap svg { width: 64px; height: 64px; animation: gift-in .8s cubic-bezier(.2,1.4,.4,1) both, wiggle 1s .9s ease-in-out 2; }
+.gwrap::before, .gwrap::after { content: "✦"; position: absolute; color: var(--gold); font-size: 1.05rem; animation: twinkle .9s ease-in-out 4; }
+.gwrap::before { top: -6px; right: -8px; }
+.gwrap::after { bottom: -4px; left: -10px; animation-delay: .3s; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+.fly { position: fixed; z-index: 70; pointer-events: none; margin: 0; }
+
+/* ---------- Grand prize ---------- */
+.grand { text-align: center; position: relative; overflow: hidden; border-color: var(--gold); }
+.grand h2 { font-size: clamp(2.2rem, 10vw, 3.4rem); color: var(--berry); }
+.grand .btn { position: relative; z-index: 3; }
+.grand-sub { color: var(--muted); font-size: 1.15rem; margin: 8px 0 0; }
+.gift-wrap { position: relative; width: min(300px, 78vw); margin: 14px auto 10px; }
+.big-gift { position: relative; z-index: 2; display: block; width: 100%; transform-origin: 50% 92%; }
+.big-gift .gg-lid, .big-gift .gg-star { transform-box: fill-box; transform-origin: center; }
+.big-gift .gg-lid { transition: transform 1s cubic-bezier(.2,.8,.3,1), opacity 1s .15s; }
+.big-gift .gg-star { transition: transform 1.1s cubic-bezier(.2,1.2,.3,1) .25s; }
+.gift-wrap.opened .gg-lid { transform: translate(70px, -120px) rotate(32deg); opacity: 0; }
+.gift-wrap.opened .gg-star { transform: translateY(-135px) scale(1.2); }
+.gift-wrap.shaking .big-gift { animation: gshake 1s ease-in-out; }
+@keyframes gshake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  10% { transform: rotate(-8deg) scale(1.03); } 20% { transform: rotate(8deg) scale(1.05); }
+  30% { transform: rotate(-9deg) scale(1.06); } 40% { transform: rotate(9deg) scale(1.07); }
+  50% { transform: rotate(-10deg) scale(1.08); } 60% { transform: rotate(10deg) scale(1.08); }
+  75% { transform: rotate(-5deg) scale(1.06); } 90% { transform: rotate(4deg) scale(1.03); }
+}
+.rays {
+  position: absolute; inset: -32% -34%; z-index: 1; opacity: 0; transition: opacity .8s .2s; pointer-events: none;
+  background: repeating-conic-gradient(rgba(255,205,70,.6) 0 7deg, transparent 7deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 22%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 22%, transparent 68%);
+  animation: spin 14s linear infinite;
+}
+.gift-wrap.opened .rays { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.grand-msg { margin-top: 14px; outline: none; animation: rise .7s ease-out both; }
+.grand-msg p { margin: 8px auto; max-width: 26em; font: 600 clamp(1.2rem, 4.8vw, 1.55rem)/1.3 "Fredoka", "Trebuchet MS", system-ui, sans-serif; }
+.ho { display: block; font-size: 2em; color: var(--berry); letter-spacing: .04em; margin-bottom: 4px; animation: pop .8s cubic-bezier(.2,1.4,.4,1) both; }
+.grand-note { color: var(--muted); font-weight: 600; font-size: 1rem !important; }
+.prize.grand-prize { width: 100%; background: linear-gradient(180deg, var(--gold-soft), var(--card)); box-shadow: 0 0 0 4px rgba(242,177,52,.3); }
+.prize.grand-prize svg { width: 84px; height: 84px; }
+
+/* ---------- Ten baubles on small screens ---------- */
+@media (max-width: 520px) {
+  .baubles { gap: 6px; padding-top: 6px; }
+  .bauble { width: 24px; height: 24px; border-width: 2px; font-size: .7rem; }
+  .bauble.current, .bauble.right, .bauble.miss { border-width: 2px; }
+  .bauble::before { top: -7px; width: 8px; height: 6px; }
+}
+
+
+/* ================= GRAND PRIZE: glamour edition ================= */
+#snow.heavy { z-index: 55; }
+.flake.gold { color: #ffd45e; text-shadow: 0 0 8px rgba(255,200,60,.95); }
+#flash {
+  position: fixed; inset: 0; z-index: 65; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 38%, #ffffff 0%, rgba(255,236,150,.9) 28%, rgba(255,200,60,0) 72%);
+}
+#flash.flash-on { animation: flash 1.1s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 10% { opacity: 1; } 100% { opacity: 0; } }
+
+.grand {
+  color: #ffffff; border-color: #f2b134;
+  background: radial-gradient(ellipse at 50% 30%, #2d5389 0%, #15325c 46%, #091a35 100%);
+  box-shadow: 0 0 0 3px rgba(242,177,52,.4), 0 22px 54px rgba(4,12,34,.55), 0 0 70px rgba(242,177,52,.28);
+}
+.grand::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;
+  background-image:
+    radial-gradient(1.6px 1.6px at 10% 16%, #fff, transparent), radial-gradient(1.2px 1.2px at 24% 44%, #ffe9a3, transparent),
+    radial-gradient(1.8px 1.8px at 38% 10%, #fff, transparent), radial-gradient(1.2px 1.2px at 52% 36%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 66% 14%, #ffe9a3, transparent), radial-gradient(1.4px 1.4px at 80% 40%, #fff, transparent),
+    radial-gradient(1.8px 1.8px at 90% 12%, #fff, transparent), radial-gradient(1.2px 1.2px at 16% 76%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 84% 72%, #ffe9a3, transparent), radial-gradient(1.2px 1.2px at 48% 88%, #fff, transparent);
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+.grand > * { position: relative; z-index: 1; }
+.grand h2 { color: #ffd45e; text-shadow: 0 2px 0 #a8730c, 0 0 26px rgba(255,200,60,.65); }
+.grand-sub { color: #d6e7f8; }
+.grand-note { color: #d6e7f8; }
+.grand-msg p { color: #ffffff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+
+.btn.gold {
+  background: linear-gradient(180deg, #ffe58f, #f2b134); color: #4a2f00; font-size: 1.2rem; padding: 15px 32px;
+  box-shadow: 0 5px 0 #b57a10, 0 0 26px rgba(255,205,70,.75); animation: glow 1.8s ease-in-out infinite;
+}
+.btn.gold:disabled { background: linear-gradient(180deg, #ffe58f, #f2b134); color: #4a2f00; opacity: .85; cursor: default; box-shadow: 0 5px 0 #b57a10; animation: none; }
+@keyframes glow { 0%, 100% { box-shadow: 0 5px 0 #b57a10, 0 0 18px rgba(255,205,70,.55); } 50% { box-shadow: 0 5px 0 #b57a10, 0 0 42px rgba(255,225,120,.95); } }
+#seeGifts { margin-top: 16px; }
+
+/* gift stage: aura, float, charge-up */
+.gift-wrap::before {
+  content: ""; position: absolute; inset: -10% -16%; border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,214,102,.55), rgba(255,214,102,0) 62%);
+  animation: aura 2.6s ease-in-out infinite;
+}
+@keyframes aura { 0%, 100% { transform: scale(.92); opacity: .7; } 50% { transform: scale(1.1); opacity: 1; } }
+.big-gift { animation: float 3s ease-in-out infinite; }
+.gift-wrap::after {
+  content: ""; position: absolute; left: 14%; bottom: -3%; width: 72%; height: 7%; z-index: 1; pointer-events: none;
+  background: rgba(0,0,0,.4); border-radius: 50%; filter: blur(7px);
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.gift-wrap.shaking .big-gift { animation: gshake 1.2s ease-in-out; }
+.gift-wrap.shaking::before {
+  background: radial-gradient(circle, rgba(255,240,170,.95), rgba(255,214,102,0) 66%);
+  animation: aura .35s ease-in-out infinite;
+}
+.glint { opacity: 0; animation: glint-op 2.2s ease-in-out infinite; }
+.glint.g2 { animation-delay: .7s; } .glint.g3 { animation-delay: 1.3s; } .glint.g4 { animation-delay: 1.8s; }
+@keyframes glint-op { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+.sparkles { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.twink { position: absolute; color: #ffe08a; opacity: .9; text-shadow: 0 0 8px #ffc83d; animation: twink var(--d, 2s) ease-in-out infinite; }
+@keyframes twink { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+.ring {
+  position: absolute; left: 50%; top: 62%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+  border: 4px solid #ffd45e; box-shadow: 0 0 22px #ffc83d, inset 0 0 18px rgba(255,214,102,.6); opacity: 0;
+  animation: ring 1.3s ease-out forwards;
+}
+@keyframes ring { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(9); opacity: 0; } }
+
+/* message bling */
+.stars { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 2rem; color: #ffd45e; text-shadow: 0 0 16px rgba(255,200,60,.95); margin: 4px 0 2px; }
+.stars span { animation: star-in .7s cubic-bezier(.2,1.6,.4,1) both; }
+.stars span:nth-child(1) { animation-delay: .35s; } .stars span:nth-child(2) { animation-delay: .55s; font-size: 1.5em; } .stars span:nth-child(3) { animation-delay: .75s; }
+@keyframes star-in { 0% { transform: scale(0) rotate(-180deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.ho { display: block; font-size: 2.1em; letter-spacing: .04em; margin-bottom: 6px; animation: none; filter: drop-shadow(0 0 12px rgba(255,200,60,.8)); }
+.ho .ch {
+  display: inline-block; color: #ffd45e;
+  background: linear-gradient(180deg, #fffbe0 0%, #ffd45e 45%, #d99a12 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: letter-pop .75s cubic-bezier(.2,1.5,.4,1) both, glint-br 1.8s ease-in-out infinite;
+}
+.ho .ch.sp { white-space: pre; width: .32em; }
+@keyframes letter-pop { 0% { transform: translateY(46px) scale(.2) rotate(-14deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes glint-br { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.6); } }
+
+/* fireworks & glitter (JS-created) */
+.fwk {
+  position: fixed; border-radius: 50%; pointer-events: none; background: var(--c, #ffd45e);
+  opacity: 0; animation: fwk 1.4s cubic-bezier(.1,.7,.3,1) forwards;
+}
+@keyframes fwk {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 50px)) scale(.2); }
+}
+.fw-core {
+  position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none;
+  background: #fff; box-shadow: 0 0 30px 14px rgba(255,214,102,.9); animation: core .6s ease-out forwards;
+}
+@keyframes core { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(3); } }
+.glit {
+  position: fixed; top: 0; background: var(--c, #ffd45e); pointer-events: none; opacity: 0;
+  border-radius: 1px; animation: glit-fall 4s linear forwards;
+}
+@keyframes glit-fall {
+  0% { opacity: 0; transform: translate(0, -4vh) rotate(45deg) rotateY(0deg); }
+  8% { opacity: 1; }
+  100% { opacity: 1; transform: translate(var(--sway), 108vh) rotate(45deg) rotateY(900deg); }
+}
+
+
+/* ================= Santa's sleigh ================= */
+#sleigh {
+  position: fixed; left: 0; top: 10vh; width: clamp(270px, 48vw, 480px); z-index: 58; pointer-events: none;
+  will-change: transform;
+}
+#sleigh svg { display: block; width: 100%; height: auto; overflow: visible; }
+#sleigh.rtl svg { transform: scaleX(-1); }
+.deer, .sl { transform-box: fill-box; transform-origin: center; animation: gallop .5s ease-in-out infinite alternate; }
+.deer.dB { animation-delay: -.17s; } .deer.dC { animation-delay: -.34s; }
+.sl { animation-duration: .9s; animation-delay: -.2s; }
+@keyframes gallop { from { transform: translateY(1px) rotate(-1.8deg); } to { transform: translateY(-7px) rotate(1.8deg); } }
+.nose-glow { animation: nose 0.9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes nose { from { opacity: .25; transform: scale(.8); } to { opacity: .75; transform: scale(1.5); } }
+.trl {
+  position: fixed; z-index: 59; color: #ffe08a; pointer-events: none; line-height: 1;
+  text-shadow: 0 0 8px #ffc83d; animation: trl 1.4s ease-out forwards;
+}
+@keyframes trl {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(200deg); }
+}
+
+
+/* ---------- Sound button ---------- */
+.top-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.sound-btn {
+  width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 2px solid var(--gold);
+  background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform .12s ease, background .12s ease;
+}
+.sound-btn svg { width: 26px; height: 26px; }
+.sound-btn:hover { transform: translateY(-1px) scale(1.05); }
+.sound-btn:active { transform: scale(.94); }
+.sound-btn .snd-off { display: none; }
+.sound-btn[aria-pressed="true"] { background: var(--ice); border-color: var(--line); color: var(--muted); }
+.sound-btn[aria-pressed="true"] .snd-off { display: block; }
+.sound-btn[aria-pressed="true"] .snd-on { display: none; }
+
+
+/* ================= Mystery gift box ================= */
+.tap-hint { margin: 6px 0 -2px; font: 700 1.15rem "Fredoka", "Trebuchet MS", system-ui, sans-serif; color: #ffe08a; letter-spacing: .05em; text-shadow: 0 0 12px rgba(255,200,60,.8); animation: hint-bob 1.1s ease-in-out infinite; }
+@keyframes hint-bob { 0%, 100% { transform: translateY(0); opacity: .85; } 50% { transform: translateY(-6px); opacity: 1; } }
+.big-gift { overflow: visible; }
+.gift-hit { position: absolute; inset: 4% 3% 0 3%; z-index: 4; padding: 0; border: 0; border-radius: 16px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gift-hit:focus-visible { outline: 3px solid #ffe08a; outline-offset: 3px; }
+.gg-crown { display: none; transform-box: fill-box; transform-origin: center; transition: transform 1.2s cubic-bezier(.2,1.3,.3,1) .25s; }
+.is-perfect .gg-star { display: none; }
+.is-perfect .gg-crown { display: block; }
+.gift-wrap.opened .gg-crown { transform: translateY(-140px) scale(1.2); }
+
+.reveal { margin-top: 18px; animation: rise .6s ease-out both; }
+.reveal h3 { color: #ffd45e; font-size: 1.35rem; margin-bottom: 12px; text-shadow: 0 0 16px rgba(255,200,60,.55); }
+.reveal .prizes { margin-bottom: 6px; }
+.grand .prize { background: rgba(255,255,255,.1); border-color: #f2b134; color: #ffffff; animation: none; }
+.grand .prize.grand-prize { background: linear-gradient(180deg, rgba(255,212,94,.3), rgba(255,255,255,.08)); box-shadow: 0 0 0 3px rgba(242,177,52,.35), 0 0 30px rgba(255,200,60,.4); }
+.grand .empty-note { color: #d6e7f8; margin: 6px 0 4px; }
+
+
+/* ---------- Replay button: icon only, same size and style as the sound button ---------- */
+.replay-btn { position: relative; z-index: 60; width: 46px; height: 46px; padding: 0; }
+.replay-btn svg { width: 26px; height: 26px; transition: transform .45s ease; }
+.replay-btn:hover svg, .replay-btn:focus-visible svg { transform: rotate(-180deg); }
+.replay-btn::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(-3px);
+  padding: 5px 10px; border-radius: 8px; background: #15324a; color: #ffffff; white-space: nowrap; pointer-events: none;
+  font: 600 .78rem/1.2 "Nunito", system-ui, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  opacity: 0; visibility: hidden; transition: opacity .15s ease, transform .15s ease; z-index: 80;
+}
+.replay-btn:focus-visible::after { opacity: 1; visibility: visible; transform: translateX(-50%); }
+@media (hover: hover) { .replay-btn:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%); } }
+:root[data-theme="dark"] .replay-btn::after { background: #eaf4ff; color: #15324a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .replay-btn::after { background: #eaf4ff; color: #15324a; } }
+@media (max-width: 430px) {
+  .top-actions { gap: 8px; }
+  .brand .display { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .score-pill { padding: 4px 14px; }
+}
+
+
+/* ================= Discovery-mission screen (score below 3) ================= */
+a.btn { text-decoration: none; }
+.mission { text-align: center; }
+.mission h2 { font-size: clamp(1.8rem, 8vw, 2.7rem); }
+.mission-art { position: relative; width: min(290px, 74vw); margin: 10px auto 2px; }
+.mission-svg { display: block; width: 100%; overflow: visible; animation: float 3s ease-in-out infinite; }
+.mission-msg { margin: 10px auto 6px; max-width: 26em; color: #ffffff; font: 600 clamp(1.15rem, 4.6vw, 1.45rem)/1.35 "Fredoka", "Trebuchet MS", system-ui, sans-serif; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.oops { display: block; margin-bottom: 4px; font-size: 2.1em; letter-spacing: .04em; color: #ffd45e; text-shadow: 0 2px 0 #a8730c, 0 0 22px rgba(255,200,60,.65); animation: pop .8s cubic-bezier(.2,1.4,.4,1) both; }
+.mission-score { margin: 6px 0 12px; color: #d6e7f8; font-weight: 700; }
+.mission-gifts h3 { color: #ffd45e; font-size: 1.1rem; margin: 6px 0 10px; }
+.mission-gifts .prizes { margin-bottom: 10px; }
+.mission-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; margin-top: 14px; }
+
+
+/* =====================================================================
+   ENDING PAGE: everything on one screen, no vertical scrolling
+   ===================================================================== */
+:root { --safe-y: calc(env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px)); }
+html:has(body.ending) { overflow: hidden; }
+body.ending { height: calc(100vh - var(--safe-y)); height: calc(100dvh - var(--safe-y)); overflow: hidden; }
+body.ending .wrap { height: 100%; display: flex; flex-direction: column; max-width: 1140px; padding-bottom: 8px; }
+body.ending main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.ending .foot, body.ending .scene { display: none; }
+#screenEnd { flex: 1 1 auto; min-height: 0; align-items: center; justify-content: center; }
+#screenEnd:not([hidden]) { display: flex; }
+@media (max-height: 720px) {
+  body.ending .garland { height: 26px; }
+  body.ending .garland li { width: 10px; height: 14px; }
+  body.ending .topbar { padding: 6px 2px; }
+}
+
+.end-card { width: 100%; max-width: 1080px; margin: 0 auto; padding: clamp(14px, 3dvh, 30px) clamp(14px, 2.8vw, 34px); animation: fade-in .45s ease-out both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.grand > .card-sparkles, .grand > .gold-shine { position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; overflow: hidden; }
+.gold-shine { display: none; }
+
+/* ----- shared compact pieces ----- */
+.end-card .btn { padding: 11px 24px; min-height: 48px; font-size: 1.05rem; }
+.end-card .prizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; }
+.end-card .prize { flex: 0 0 calc((100% - 32px) / 5 - 1px); min-width: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; box-sizing: border-box; width: auto; padding: 7px 3px 5px; border-radius: 14px; font-size: clamp(.6rem, 1.6dvh + .15vw, .82rem); line-height: 1.15; }
+.end-card .prize svg { width: clamp(30px, 6.2dvh, 62px); height: clamp(30px, 6.2dvh, 62px); margin: 0 auto 3px; }
+.end-card h3 { font-size: clamp(1rem, 2.4dvh + .2vw, 1.35rem); margin: 0 0 8px; text-align: center; }
+@media (max-width: 600px) { body.ending .wrap { padding-left: 12px; padding-right: 12px; } }
+@media (max-width: 380px) { body.ending .wrap { padding-left: 10px; padding-right: 10px; } .end-card { padding-left: 11px; padding-right: 11px; } }
+@media (max-width: 480px) { .end-card .prizes { gap: 5px; } .end-card .prize { flex-basis: calc((100% - 20px) / 5 - 1px); font-size: clamp(.5rem, 1.25dvh + .05vw, .6rem); padding: 5px 1px 4px; border-width: 1.5px; } .end-card .btn { min-height: 46px; padding: 10px 22px; font-size: 1rem; } }
+.end-actions, .mission-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 0; }
+
+/* ----- score 3+ : phase "box" (the mystery gift box, one column) ----- */
+#grandStage[data-phase="box"] { max-width: 700px; display: flex; flex-direction: column; align-items: center; --hero-h: clamp(150px, 38dvh, 360px); }
+#grandStage[data-phase="box"] .score-block,
+#grandStage[data-phase="box"] .msg-block,
+#grandStage[data-phase="box"] .reveal,
+#grandStage[data-phase="box"] .end-actions { display: none; }
+.end-hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#grandTitle { margin: 0; font-size: clamp(1.5rem, 3.6vw + 1.3dvh, 2.7rem); }
+.grand-sub { margin: 6px 0 4px; font-size: clamp(.92rem, 2.1dvh + .3vw, 1.2rem); }
+.gift-wrap { width: calc(var(--hero-h) * .8); margin: 2px auto 6px; }
+.gift-wrap .tap-hint { position: absolute; top: 2%; left: 0; right: 0; margin: 0; z-index: 5; pointer-events: none; font-size: clamp(.95rem, 2.2dvh, 1.15rem); }
+.crown-caption { position: relative; z-index: 6; margin: 0; font: 700 clamp(.8rem, 2dvh, 1rem) "Fredoka", "Trebuchet MS", system-ui, sans-serif; color: #ffd45e; text-shadow: 0 0 12px rgba(255,200,60,.7); text-align: center; }
+
+/* ----- score 3+ : phase "result" (compact: score, message, gifts, buttons all at once) ----- */
+#grandStage[data-phase="result"] {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(8px, 1.9dvh, 18px) 14px;
+  grid-template-areas: "hero score" "msg msg" "gifts gifts" "actions actions";
+  --hero-h: clamp(104px, 19dvh, 170px);
+}
+#grandStage[data-phase="result"] .end-hero { grid-area: hero; }
+#grandStage[data-phase="result"] .score-block { grid-area: score; }
+#grandStage[data-phase="result"] .msg-block { grid-area: msg; }
+#grandStage[data-phase="result"] .reveal { grid-area: gifts; margin: 0; animation: none; }
+#grandStage[data-phase="result"] .end-actions { grid-area: actions; }
+#grandStage[data-phase="result"] #grandTitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#grandStage[data-phase="result"] .grand-sub,
+#grandStage[data-phase="result"] .gift-wrap .tap-hint,
+#grandStage[data-phase="result"] #openGrand { display: none; }
+#grandStage[data-phase="result"] .gift-wrap { margin: 0 auto; }
+.score-block { text-align: left; min-width: 0; }
+.end-card .big { white-space: nowrap; font-size: clamp(2.3rem, 7.6dvh, 4.6rem); line-height: 1; color: #ffd45e; text-shadow: 0 2px 0 #a8730c, 0 0 20px rgba(255,200,60,.5); }
+.end-card .big small { font-size: .5em; color: #d6e7f8; text-shadow: none; }
+#endTitle { margin: 4px 0 0; font-size: clamp(1.1rem, 3.2dvh + .5vw, 1.9rem); color: #ffffff; line-height: 1.15; }
+.msg-block { text-align: center; }
+.end-card .msg { margin: 0; font-size: clamp(.92rem, 2.1dvh + .4vw, 1.22rem); color: #d6e7f8; line-height: 1.4; }
+.end-card .grand-msg { margin: 0; animation: none; }
+.end-card .grand-msg p { margin: 0 auto; max-width: none; font-size: clamp(.96rem, 2.3dvh + .35vw, 1.42rem); line-height: 1.32; }
+.end-card .grand-note { margin-top: 4px !important; font-size: .85rem !important; }
+#grandStage[data-phase="result"] .ho { display: inline; font-size: 1.5em; margin: 0 .25em 0 0; }
+@media (min-width: 820px) {
+  #grandStage[data-phase="result"] {
+    grid-template-columns: minmax(250px, 37%) 1fr;
+    grid-template-areas: "hero score" "hero msg" "hero gifts" "hero actions";
+    gap: clamp(10px, 2.2dvh, 20px) 30px;
+    --hero-h: clamp(185px, 43dvh, 360px);
+  }
+  .score-block, .msg-block { text-align: center; }
+  #grandStage[data-phase="result"] .score-block { display: flex; align-items: baseline; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  #endTitle { margin: 0; }
+}
+
+/* ----- perfect score: the same page, dressed in warm champagne gold (applied when the box opens) ----- */
+#grandStage.is-gold {
+  color: #3b2600; border-color: #d99a12;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255,255,255,.75), rgba(255,255,255,0) 46%),
+    radial-gradient(circle at 88% 92%, rgba(255,246,214,.8), rgba(255,246,214,0) 48%),
+    linear-gradient(135deg, #fff6d6 0%, #ffe9a6 26%, #f7d26b 54%, #fbe3a0 78%, #fff3cf 100%);
+  box-shadow: 0 0 0 2px rgba(255,255,255,.75) inset, 0 0 0 3px rgba(217,154,18,.7), 0 0 56px rgba(255,205,70,.6), 0 22px 54px rgba(120,80,0,.3);
+}
+#grandStage.is-gold::before { display: none; }
+#grandStage.is-gold > .gold-shine { display: block; }
+.gold-shine::before {
+  content: ""; position: absolute; top: -30%; bottom: -30%; left: -45%; width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent);
+  transform: skewX(-18deg); animation: sweep 3.8s ease-in-out infinite;
+}
+@keyframes sweep { 0% { left: -45%; } 55%, 100% { left: 130%; } }
+#grandStage.is-gold h2, #grandStage.is-gold #endTitle { color: #8f1d2c; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+#grandStage.is-gold .grand-sub { color: #5a3a00; }
+#grandStage.is-gold .big { color: #b0202f; text-shadow: 0 2px 0 rgba(255,255,255,.75), 0 0 16px rgba(255,255,255,.6); }
+#grandStage.is-gold .big small { color: #6b4200; text-shadow: none; }
+#grandStage.is-gold .grand-msg p { color: #3b2600; text-shadow: none; }
+#grandStage.is-gold .ho .ch { background: none; -webkit-text-fill-color: #b0202f; color: #b0202f; }
+#grandStage.is-gold .ho { filter: drop-shadow(0 1px 0 rgba(255,255,255,.8)); }
+#grandStage.is-gold .grand-note { color: #5a3a00; }
+#grandStage.is-gold h3 { color: #6b3f00; text-shadow: none; }
+#grandStage.is-gold .crown-caption { color: #7a4b00; text-shadow: 0 1px 0 rgba(255,255,255,.8), 0 0 10px rgba(255,255,255,.7); }
+#grandStage.is-gold .prize { background: rgba(255,252,240,.72); border-color: #d99a12; color: #3b2600; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 2px 6px rgba(120,80,0,.18); }
+#grandStage.is-gold .btn.hint { background: #fffdf4; border-color: #c88708; color: #3b2600; box-shadow: 0 4px 0 #c88708; }
+#grandStage.is-gold .twink { color: #ffffff; text-shadow: 0 0 6px #d99a12, 0 0 2px #b57a10; }
+#grandStage.is-gold .rays { background: repeating-conic-gradient(rgba(255,255,255,.85) 0 7deg, transparent 7deg 20deg); }
+#grandStage.is-gold .gift-wrap::before { background: radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,0) 62%); }
+#grandStage.is-gold .gift-wrap::after { background: rgba(120,80,0,.35); }
+#grandStage.is-gold .gg-crown { filter: drop-shadow(0 2px 2px rgba(122,60,0,.55)); }
+
+/* ----- score below 3 : the ETO discovery mission ----- */
+#missionStage {
+  display: grid; justify-items: center; align-items: center; text-align: center; gap: clamp(8px, 1.8dvh, 16px);
+  grid-template-columns: 1fr; grid-template-areas: "title" "art" "text" "gifts" "actions";
+  --art-h: clamp(86px, 19dvh, 160px);
+}
+#missionStage .m-title { grid-area: title; margin: 0; font-size: clamp(1.35rem, 3.2dvh + 1.4vw, 2.4rem); }
+#missionStage .mission-art { grid-area: art; width: calc(var(--art-h) * 1.263); margin: 0; }
+#missionStage .m-text { grid-area: text; }
+#missionStage .mission-gifts { grid-area: gifts; width: 100%; }
+#missionStage .mission-actions { grid-area: actions; }
+#missionStage .mission-msg { margin: 0; font-size: clamp(1rem, 2.4dvh + .5vw, 1.42rem); line-height: 1.34; }
+#missionStage .oops { display: inline; margin: 0 .2em 0 0; font-size: 1.4em; animation: none; }
+#missionStage .mission-score { margin: 6px 0 0; font-size: clamp(.86rem, 2dvh + .2vw, 1.1rem); }
+#missionStage .mission-gifts h3 { margin: 0 0 4px; }
+@media (min-width: 820px) {
+  #missionStage {
+    grid-template-columns: minmax(260px, 38%) 1fr; justify-items: stretch; gap: clamp(10px, 2.2dvh, 20px) 30px;
+    grid-template-areas: "art title" "art text" "art gifts" "art actions";
+    --art-h: clamp(165px, 38dvh, 300px);
+  }
+  #missionStage .mission-art { justify-self: center; }
+  #missionStage .m-title { text-align: center; }
+}
+
+/* ----- phones: wider box, but tighter vertical sizes so everything fits at full size ----- */
+@media (max-width: 560px) {
+  .end-card { padding-top: clamp(10px, 2.2dvh, 20px); padding-bottom: clamp(10px, 2.2dvh, 20px); }
+  #grandStage[data-phase="result"] { gap: clamp(7px, 1.5dvh, 12px) 12px; --hero-h: clamp(100px, 17.5dvh, 150px); }
+  #missionStage { gap: clamp(6px, 1.4dvh, 12px); --art-h: clamp(80px, 15.5dvh, 130px); }
+  #missionStage .m-title { font-size: clamp(1.25rem, 2.8dvh + 1.4vw, 1.7rem); }
+  #missionStage .mission-msg { font-size: clamp(.94rem, 2.2dvh + .35vw, 1.12rem); }
+  #missionStage .mission-score { margin-top: 4px; font-size: clamp(.82rem, 1.9dvh + .2vw, .95rem); }
+  #missionStage .prize svg { width: clamp(26px, 4.8dvh, 44px); height: clamp(26px, 4.8dvh, 44px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #snow { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Gift & decoration artwork (static, referenced with <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="g-present" viewBox="0 0 64 64">
+      <rect x="8" y="26" width="48" height="32" rx="4" fill="#c8283c"/>
+      <rect x="5" y="19" width="54" height="12" rx="4" fill="#e0394d"/>
+      <rect x="28" y="19" width="8" height="39" fill="#f2b134"/>
+      <path d="M32 19 C20 3 7 11 17 18 C22 21 28 19 32 19Z" fill="#f7c24d"/>
+      <path d="M32 19 C44 3 57 11 47 18 C42 21 36 19 32 19Z" fill="#f7c24d"/>
+      <circle cx="32" cy="19" r="4.2" fill="#d99a12"/>
+    </symbol>
+    <symbol id="g-ornament" viewBox="0 0 64 64">
+      <path d="M32 2 V10" stroke="#b88a1e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <rect x="26" y="9" width="12" height="8" rx="2" fill="#f2b134"/>
+      <circle cx="32" cy="38" r="21" fill="#c8283c"/>
+      <path d="M14 34 Q32 44 50 34" stroke="#f2b134" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M14 45 Q32 55 50 45" stroke="#ffffff" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="24" cy="28" rx="4.5" ry="8" fill="#ffffff" fill-opacity=".38" transform="rotate(25 24 28)"/>
+    </symbol>
+    <symbol id="g-ginger" viewBox="0 0 64 64">
+      <g stroke="#c98340" stroke-linecap="round" fill="none">
+        <line x1="11" y1="29" x2="53" y2="29" stroke-width="10"/>
+        <line x1="25" y1="42" x2="20" y2="57" stroke-width="11"/>
+        <line x1="39" y1="42" x2="44" y2="57" stroke-width="11"/>
+      </g>
+      <ellipse cx="32" cy="34" rx="12.5" ry="14" fill="#c98340"/>
+      <circle cx="32" cy="15" r="10.5" fill="#c98340"/>
+      <circle cx="28" cy="13" r="1.8" fill="#5b3317"/>
+      <circle cx="36" cy="13" r="1.8" fill="#5b3317"/>
+      <path d="M27 18.5 Q32 23 37 18.5" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="32" cy="31" r="2.5" fill="#c8283c"/>
+      <circle cx="32" cy="39" r="2.5" fill="#2e8b57"/>
+      <circle cx="11" cy="29" r="2.4" fill="#ffffff"/>
+      <circle cx="53" cy="29" r="2.4" fill="#ffffff"/>
+      <circle cx="20" cy="57" r="2.4" fill="#ffffff"/>
+      <circle cx="44" cy="57" r="2.4" fill="#ffffff"/>
+    </symbol>
+    <symbol id="g-cane" viewBox="0 0 64 64">
+      <path d="M24 59 V26 C24 7 49 7 49 26" fill="none" stroke="#c7d9e8" stroke-width="14" stroke-linecap="round"/>
+      <path d="M24 59 V26 C24 7 49 7 49 26" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+      <path d="M24 59 V26 C24 7 49 7 49 26" fill="none" stroke="#c8283c" stroke-width="10" stroke-dasharray="6 9"/>
+    </symbol>
+    <symbol id="g-flake" viewBox="0 0 64 64">
+      <g fill="none" stroke="#4fa9e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <g id="flake-arm">
+          <path d="M32 5 V59"/>
+          <path d="M24 14 L32 22 L40 14"/>
+          <path d="M24 50 L32 42 L40 50"/>
+        </g>
+        <use href="#flake-arm" transform="rotate(60 32 32)"/>
+        <use href="#flake-arm" transform="rotate(120 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="4.5" fill="#ffffff" stroke="#4fa9e6" stroke-width="3"/>
+    </symbol>
+    <symbol id="g-tree" viewBox="0 0 64 64">
+      <rect x="28" y="52" width="8" height="10" rx="1.5" fill="#8a5a2b"/>
+      <path d="M32 34 L57 56 H7Z" fill="#177a4f"/>
+      <path d="M32 20 L52 42 H12Z" fill="#1f8a5b"/>
+      <path d="M32 8 L46 26 H18Z" fill="#27a36c"/>
+      <path d="M32 1 L34.2 5.2 L38.8 5.8 L35.4 9 L36.2 13.6 L32 11.4 L27.8 13.6 L28.6 9 L25.2 5.8 L29.8 5.2Z" fill="#f2b134"/>
+      <circle cx="30" cy="22" r="2.4" fill="#c8283c"/>
+      <circle cx="38" cy="32" r="2.4" fill="#f2b134"/>
+      <circle cx="24" cy="38" r="2.4" fill="#c8283c"/>
+      <circle cx="42" cy="40" r="2.4" fill="#f2b134"/>
+      <circle cx="38" cy="48" r="2.4" fill="#c8283c"/>
+      <circle cx="26" cy="50" r="2.4" fill="#f2b134"/>
+    </symbol>
+    <symbol id="g-reindeer" viewBox="0 0 64 64">
+      <g fill="none" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 22 L16 8 M16 8 L10 10 M16 8 L16 3 M19 15 L12 15"/>
+        <path d="M42 22 L48 8 M48 8 L54 10 M48 8 L48 3 M45 15 L52 15"/>
+      </g>
+      <ellipse cx="13" cy="27" rx="6.5" ry="3.5" fill="#a9733a" transform="rotate(-25 13 27)"/>
+      <ellipse cx="51" cy="27" rx="6.5" ry="3.5" fill="#a9733a" transform="rotate(25 51 27)"/>
+      <path d="M32 59 C20 59 16 47 17 37 C18 27 24 22 32 22 C40 22 46 27 47 37 C48 47 44 59 32 59Z" fill="#b57a3d"/>
+      <circle cx="25" cy="35" r="3" fill="#2b1a0c"/>
+      <circle cx="39" cy="35" r="3" fill="#2b1a0c"/>
+      <circle cx="26" cy="34" r="1" fill="#ffffff"/>
+      <circle cx="40" cy="34" r="1" fill="#ffffff"/>
+      <ellipse cx="32" cy="50" rx="9.5" ry="6.5" fill="#d9a066"/>
+      <circle cx="32" cy="48" r="4.8" fill="#e0394d"/>
+      <circle cx="30.6" cy="46.5" r="1.3" fill="#ffffff" fill-opacity=".7"/>
+    </symbol>
+    <symbol id="g-stocking" viewBox="0 0 64 64">
+      <path d="M22 10 H44 V36 C44 40 46 42 50 43 C58 46 57 57 48 57 C38 57 32 53 26 47 C22 43 22 40 22 36Z" fill="#c8283c"/>
+      <path d="M50 43 C58 46 57 57 48 57 L47 57 C46 51 47 46 50 43Z" fill="#2e8b57"/>
+      <path d="M22 38 C22 42 24 45 27 48 C31 45 31 41 26 36Z" fill="#2e8b57"/>
+      <rect x="19" y="5" width="29" height="13" rx="6" fill="#ffffff" stroke="#c7d9e8" stroke-width="1.5"/>
+      <circle cx="30" cy="26" r="2.6" fill="#f2b134"/>
+      <circle cx="37" cy="32" r="2.6" fill="#ffffff"/>
+      <circle cx="29" cy="37" r="2.6" fill="#ffffff"/>
+    </symbol>
+    <symbol id="g-snowman" viewBox="0 0 64 64">
+      <line x1="19" y1="45" x2="8" y2="36" stroke="#7a4f27" stroke-width="2.8" stroke-linecap="round"/>
+      <line x1="45" y1="45" x2="56" y2="36" stroke="#7a4f27" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="32" cy="46" r="15" fill="#ffffff" stroke="#c7d9e8" stroke-width="2"/>
+      <circle cx="32" cy="28" r="11" fill="#ffffff" stroke="#c7d9e8" stroke-width="2"/>
+      <rect x="19" y="16" width="26" height="4" rx="2" fill="#27374a"/>
+      <rect x="24" y="5" width="16" height="13" rx="2" fill="#27374a"/>
+      <rect x="24" y="13" width="16" height="3" fill="#c8283c"/>
+      <circle cx="28" cy="27" r="1.7" fill="#27374a"/>
+      <circle cx="36" cy="27" r="1.7" fill="#27374a"/>
+      <path d="M32 30 L43 32 L32 33.5Z" fill="#f08a24"/>
+      <path d="M21 38 Q32 44 43 38 L43 43 Q32 49 21 43Z" fill="#c8283c"/>
+      <rect x="39" y="41" width="6" height="12" rx="2.5" fill="#c8283c"/>
+      <circle cx="32" cy="50" r="2" fill="#27374a"/>
+      <circle cx="32" cy="57" r="2" fill="#27374a"/>
+    </symbol>
+    <symbol id="g-bell" viewBox="0 0 64 64">
+      <path d="M32 9 C22 9 18 18 18 28 C18 39 14 43 10 49 H54 C50 43 46 39 46 28 C46 18 42 9 32 9Z" fill="#f2b134"/>
+      <path d="M24 17 C21 21 20 27 20 33" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <rect x="10" y="47" width="44" height="6" rx="3" fill="#d99a12"/>
+      <circle cx="32" cy="57" r="5" fill="#b8860b"/>
+      <path d="M32 10 L21 2 L24 15Z M32 10 L43 2 L40 15Z" fill="#c8283c"/>
+      <circle cx="32" cy="10" r="3.2" fill="#a31d2f"/>
+    </symbol>
+    <symbol id="deer-side" viewBox="0 -10 100 82">
+      <g fill="none" stroke-linecap="round" stroke-width="5.5">
+        <path d="M26 48 L13 66" stroke="#6f4622"/>
+        <path d="M33 50 L40 68" stroke="#6f4622"/>
+        <path d="M52 50 L66 65" stroke="#8a5629"/>
+        <path d="M58 48 L47 63" stroke="#8a5629"/>
+      </g>
+      <ellipse cx="40" cy="38" rx="25" ry="13" fill="#a9733a"/>
+      <path d="M17 34 Q9 29 7 38 Q11 41 18 40Z" fill="#ffffff"/>
+      <path d="M55 34 L71 18 L80 27 L62 47Z" fill="#a9733a"/>
+      <ellipse cx="78" cy="22" rx="10.5" ry="8" transform="rotate(20 78 22)" fill="#b57a3d"/>
+      <path d="M84 24 L94 28 Q96 33 90 33 L82 31Z" fill="#d9a066"/>
+      <circle cx="94" cy="29" r="3.8" style="fill:var(--nose,#3b2410)"/>
+      <circle cx="79" cy="19" r="1.9" fill="#2b1a0c"/>
+      <ellipse cx="70" cy="14" rx="5" ry="2.6" transform="rotate(-30 70 14)" fill="#8a5629"/>
+      <g fill="none" stroke="#7a4d22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M76 13 L72 1 M72 1 L65 3 M72 1 L73 -7 M74 8 L66 7"/>
+        <path d="M82 14 L84 3 M84 3 L91 4 M84 3 L83 -5"/>
+      </g>
+      <path d="M60 28 Q67 37 56 43" stroke="#c8283c" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <circle cx="58" cy="42" r="3" fill="#f2b134"/>
+    </symbol>
+    <symbol id="sleigh-side" viewBox="0 0 190 110">
+      <path d="M6 84 C-2 84 -2 98 10 98 L150 98 C170 98 178 86 184 70" fill="none" stroke="#f2b134" stroke-width="6" stroke-linecap="round"/>
+      <path d="M46 98 L50 74 M120 98 L116 74" stroke="#f2b134" stroke-width="5" stroke-linecap="round"/>
+      <rect x="20" y="26" width="22" height="24" rx="3" fill="#2e8b57"/><rect x="29" y="26" width="4" height="24" fill="#f2b134"/>
+      <rect x="42" y="16" width="20" height="34" rx="3" fill="#5cb4ea"/><rect x="50" y="16" width="4" height="34" fill="#ffffff"/>
+      <rect x="62" y="30" width="20" height="20" rx="3" fill="#f2b134"/><rect x="70" y="30" width="4" height="20" fill="#c8283c"/>
+      <rect x="104" y="30" width="34" height="28" rx="12" fill="#e0394d"/>
+      <rect x="104" y="46" width="34" height="5" fill="#27374a"/>
+      <circle cx="121" cy="22" r="10" fill="#f6c9a0"/>
+      <path d="M110 24 Q121 47 132 24 Q121 31 110 24Z" fill="#ffffff"/>
+      <circle cx="117" cy="20" r="1.5" fill="#27374a"/><circle cx="125" cy="20" r="1.5" fill="#27374a"/>
+      <circle cx="121" cy="24" r="2" fill="#e8908a"/>
+      <path d="M110 16 C110 1 127 -3 133 8 L135 16Z" fill="#c8283c"/>
+      <rect x="108" y="13" width="28" height="6" rx="3" fill="#ffffff"/>
+      <circle cx="134" cy="8" r="4.2" fill="#ffffff"/>
+      <path d="M10 44 L18 80 Q20 87 29 87 L148 87 Q158 87 161 79 L174 44 Q140 57 100 53 L60 53 Q30 53 10 44Z" fill="#c8283c"/>
+      <path d="M10 44 Q30 53 60 53 L100 53 Q140 57 174 44" fill="none" stroke="#f2b134" stroke-width="4" stroke-linecap="round"/>
+      <path d="M21 68 L158 68" stroke="#f2b134" stroke-width="3" stroke-linecap="round"/>
+      <path d="M134 40 L159 45" stroke="#e0394d" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="161" cy="46" r="4" fill="#27374a"/>
+    </symbol>
+    <symbol id="g-crown" viewBox="0 0 64 64">
+      <path d="M8 46 L9 18 L22 30 L32 12 L42 30 L55 18 L56 46 Z" fill="#f7c24d" stroke="#d99a12" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M14 24 L16 40" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="7" y="44" width="50" height="10" rx="3" fill="#e6a41c" stroke="#d99a12" stroke-width="2"/>
+      <circle cx="9" cy="17" r="3.6" fill="#ffffff"/><circle cx="32" cy="11" r="4.2" fill="#ffffff"/><circle cx="55" cy="17" r="3.6" fill="#ffffff"/>
+      <circle cx="20" cy="49" r="2.8" fill="#27a36c"/><circle cx="32" cy="49" r="3.4" fill="#e0394d"/><circle cx="44" cy="49" r="2.8" fill="#27a36c"/>
+      <circle cx="32" cy="31" r="3" fill="#5cb4ea"/>
+    </symbol>
+    <symbol id="i-pick" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="26" fill="#f2b134"/>
+      <path d="M20 33 L29 42 L45 23" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-hint" viewBox="0 0 64 64">
+      <path d="M32 6 C20 6 13 15 13 25 C13 33 18 37 21 43 V48 H43 V43 C46 37 51 33 51 25 C51 15 44 6 32 6Z" fill="#ffd45e"/>
+      <rect x="22" y="50" width="20" height="5" rx="2.5" fill="#9aa9b8"/>
+      <rect x="26" y="57" width="12" height="4" rx="2" fill="#9aa9b8"/>
+      <path d="M26 22 Q32 14 38 22" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="snow" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+<div id="sleigh" hidden aria-hidden="true">
+  <svg id="sleighSvg" viewBox="0 -14 560 136" focusable="false">
+    <path d="M164 56 L248 72 L358 72 L468 72" fill="none" stroke="#f2b134" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="deer dA"><use href="#deer-side" x="190" y="20" width="100" height="82"/></g>
+    <g class="deer dB"><use href="#deer-side" x="300" y="20" width="100" height="82"/></g>
+    <g class="deer dC"><use href="#deer-side" x="410" y="20" width="100" height="82" style="--nose:#ff3d57"/></g>
+    <circle class="nose-glow" cx="505" cy="60" r="11" fill="#ff5a70"/>
+    <g class="sl"><use href="#sleigh-side" x="0" y="10" width="190" height="110"/></g>
+  </svg>
+</div>
+
+<div class="wrap">
+  <div class="garland" id="garland" aria-hidden="true"><ul id="bulbs"></ul></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-flake"/></svg>
+      <span class="display">ETO Holiday Trivia</span>
+    </div>
+    <div class="top-actions">
+      <div class="score-pill" id="scorePill" hidden>
+        <span>Score</span><b id="scoreNum">0</b>
+      </div>
+      <button class="sound-btn replay-btn" id="replayBtn" type="button" hidden aria-label="Start a new game" title="Start a new game" data-tip="Start a new game">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M20.5 3.8v5.2h-5.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Mute sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+          <g class="snd-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9.5c1.3 1.4 1.3 3.6 0 5"/><path d="M18.5 7c2.6 2.9 2.6 7.1 0 10"/></g>
+          <g class="snd-off" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section class="card hero rise" id="screenStart" aria-labelledby="startTitle">
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hero-tree" viewBox="0 0 64 64"><use href="#g-tree"/></svg>
+        <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+      </div>
+      <h1 id="startTitle" tabindex="-1">ETO Holiday Trivia</h1>
+      <p class="lead">Ten festive questions about the Education Technology Office at U of T Engineering. Every correct answer unlocks a different holiday gift!</p>
+      <ul class="how">
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pick"/></svg><span>Pick an answer, then press Submit.</span></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-hint"/></svg><span>Stuck? Every question has a Hint.</span></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-present"/></svg><span>Every correct answer unlocks a different holiday gift.</span></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-stocking"/></svg><span>Get all 10 right to win a huge grand prize!</span></li>
+      </ul>
+      <button class="btn" id="startBtn" type="button">Start playing</button>
+    </section>
+
+    <!-- GAME -->
+    <div id="screenGame" hidden>
+      <section class="card" id="qCard" aria-labelledby="qText">
+        <div class="progress">
+          <div class="meta">
+            <span class="display" id="qCount">Question 1 of 10</span>
+            <span id="qDone">0 of 10 completed</span>
+          </div>
+          <ol class="baubles" id="baubles" aria-label="Progress"></ol>
+        </div>
+
+        <h2 class="question" id="qText" tabindex="-1"></h2>
+        <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+
+        <p class="hint-box" id="hintBox" hidden><b>Hint:</b> <span id="hintText"></span></p>
+
+        <div class="actions">
+          <button class="btn hint" id="hintBtn" type="button">Hint</button>
+          <button class="btn" id="submitBtn" type="button" disabled>Submit answer</button>
+        </div>
+
+        <div class="feedback" id="feedback" hidden aria-live="polite">
+          <div class="fb-head"><span class="fb-icon" id="fbIcon" aria-hidden="true"></span><h3 id="fbTitle"></h3></div>
+          <p class="fb-answer" id="fbAnswer" hidden></p>
+          <p id="fbFact"></p>
+          <p><a id="fbSrc" href="#" target="_blank" rel="noopener noreferrer">See it on the ETO website</a></p>
+          <div class="fb-gift" id="fbGift"></div>
+          <div class="next-row"><button class="btn green" id="nextBtn" type="button">Next question</button></div>
+        </div>
+      </section>
+
+      <section class="shelf-card" aria-labelledby="shelfTitle">
+        <h2 id="shelfTitle">Your gifts</h2>
+        <div class="shelf" id="shelf"></div>
+      </section>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="screenEnd" class="end-screen" hidden>
+    <!-- Score 3+ : mystery box (data-phase="box"), then compact result (data-phase="result") -->
+    <section class="card grand end-card" id="grandStage" data-phase="box" hidden aria-labelledby="grandTitle">
+      <div class="gold-shine" aria-hidden="true"></div>
+      <div class="card-sparkles" id="cardSparkles" aria-hidden="true"></div>
+
+      <div class="end-hero" id="endHero">
+        <h2 class="display" id="grandTitle" tabindex="-1">Your mystery gift box!</h2>
+        <p class="grand-sub" id="grandSub">Tap the box to open it and see what you’ve earned!</p>
+        <div class="gift-wrap" id="giftWrap">
+          <div class="tap-hint" id="tapHint" aria-hidden="true">✦ Tap the box! ✦</div>
+          <div class="rays" aria-hidden="true"></div>
+          <svg class="big-gift" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".45" stop-color="#f7c24d"/><stop offset="1" stop-color="#c88708"/></linearGradient>
+            <linearGradient id="redG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8465a"/><stop offset="1" stop-color="#a81f31"/></linearGradient>
+          </defs>
+          <g class="gg-star"><polygon transform="translate(120 205)" points="0,-40 9.4,-12.9 38,-12.4 15.2,4.9 23.5,32.4 0,16 -23.5,32.4 -15.2,4.9 -38,-12.4 -9.4,-12.9" fill="url(#goldG)" stroke="#d99a12" stroke-width="3" stroke-linejoin="round"/></g>
+          <g class="gg-crown">
+            <use href="#g-crown" x="59" y="144" width="122" height="122"/>
+            <path class="glint g2" d="M0,-12 L2.8,-2.8 L12,0 L2.8,2.8 L0,12 L-2.8,2.8 L-12,0 L-2.8,-2.8Z" transform="translate(86 176)" fill="#fff"/>
+            <path class="glint g4" d="M0,-12 L2.8,-2.8 L12,0 L2.8,2.8 L0,12 L-2.8,2.8 L-12,0 L-2.8,-2.8Z" transform="translate(154 172)" fill="#fff"/>
+          </g>
+          <g class="gg-body">
+            <rect x="26" y="165" width="188" height="125" rx="10" fill="url(#redG)"/>
+            <rect x="106" y="165" width="28" height="125" fill="url(#goldG)"/>
+            <rect x="26" y="165" width="188" height="14" fill="#7d1220" opacity=".35"/>
+            <circle cx="56" cy="230" r="3.2" fill="url(#goldG)"/><circle cx="78" cy="262" r="3.2" fill="url(#goldG)"/>
+            <circle cx="186" cy="226" r="3.2" fill="url(#goldG)"/><circle cx="164" cy="264" r="3.2" fill="url(#goldG)"/>
+            <path class="glint" d="M0,-11 L2.6,-2.6 L11,0 L2.6,2.6 L0,11 L-2.6,2.6 L-11,0 L-2.6,-2.6Z" transform="translate(62 205)" fill="#fff"/>
+            <path class="glint g2" d="M0,-11 L2.6,-2.6 L11,0 L2.6,2.6 L0,11 L-2.6,2.6 L-11,0 L-2.6,-2.6Z" transform="translate(190 262)" fill="#fff"/>
+          </g>
+          <g class="gg-lid">
+            <rect x="14" y="128" width="212" height="44" rx="11" fill="url(#redG)"/>
+            <rect x="104" y="128" width="32" height="44" fill="url(#goldG)"/>
+            <path d="M120 128 C84 60 24 86 60 120 C78 134 108 128 120 128Z" fill="url(#goldG)" stroke="#d99a12" stroke-width="2"/>
+            <path d="M120 128 C156 60 216 86 180 120 C162 134 132 128 120 128Z" fill="url(#goldG)" stroke="#d99a12" stroke-width="2"/>
+            <circle cx="120" cy="128" r="14" fill="#e6a41c" stroke="#fff3b8" stroke-width="2.5"/>
+            <path class="glint g3" d="M0,-11 L2.6,-2.6 L11,0 L2.6,2.6 L0,11 L-2.6,2.6 L-11,0 L-2.6,-2.6Z" transform="translate(48 148)" fill="#fff"/>
+            <path class="glint g4" d="M0,-12 L2.8,-2.8 L12,0 L2.8,2.8 L0,12 L-2.8,2.8 L-12,0 L-2.8,-2.8Z" transform="translate(172 96)" fill="#fff"/>
+          </g>
+        </svg>
+          <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+          <button class="gift-hit" id="giftHit" type="button" aria-label="Open your mystery gift box"></button>
+        </div>
+        <p class="crown-caption" id="crownCaption" hidden>Grand prize: Christmas crown</p>
+        <button class="btn gold" id="openGrand" type="button">Open your gift</button>
+      </div>
+
+      <div class="score-block" id="scoreBlock">
+        <div class="big display" id="endScore"></div>
+        <h2 id="endTitle" tabindex="-1"></h2>
+      </div>
+
+      <div class="msg-block" id="msgBlock">
+        <div class="grand-msg" id="grandMsg" hidden tabindex="-1" aria-live="polite">
+          <p><span class="ho">HO HO HO!</span> You did it! You’re an ETO Christmas Superstar! A special holiday surprise is waiting for you!</p>
+          <p class="grand-note" id="grandNote" hidden></p>
+        </div>
+        <p class="msg" id="endMsg" hidden></p>
+      </div>
+
+      <div class="reveal" id="revealWrap">
+        <h3 id="revealTitle">Gifts you collected</h3>
+        <ul class="prizes" id="revealList"></ul>
+      </div>
+
+      <div class="end-actions" id="endActions">
+        <button class="btn" id="againBtn" type="button">Play again</button>
+        <a class="btn hint" id="visitLink" href="https://edtech.engineering.utoronto.ca/" target="_blank" rel="noopener noreferrer">Visit the ETO website</a>
+      </div>
+    </section>
+
+    <!-- Score below 3 : the ETO discovery mission -->
+    <section class="card grand mission end-card" id="missionStage" hidden aria-labelledby="missionTitle">
+      <h2 class="display m-title" id="missionTitle" tabindex="-1">Santa has a mission for you!</h2>
+      <div class="mission-art" id="missionArt">
+        <svg class="mission-svg" viewBox="0 0 240 190" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="parch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#f0d89a"/></linearGradient></defs>
+          <ellipse cx="120" cy="178" rx="84" ry="8" fill="#000" opacity=".28"/>
+          <rect x="32" y="28" width="176" height="138" rx="10" fill="url(#parch)" stroke="#d9b25f" stroke-width="3"/>
+          <ellipse cx="32" cy="97" rx="14" ry="72" fill="#f0d89a" stroke="#d9b25f" stroke-width="3"/>
+          <ellipse cx="208" cy="97" rx="14" ry="72" fill="#f0d89a" stroke="#d9b25f" stroke-width="3"/>
+          <path d="M58 140 C82 72 118 152 150 96 S178 78 178 78" fill="none" stroke="#c8283c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <circle cx="58" cy="140" r="7" fill="#27a36c" stroke="#ffffff" stroke-width="2"/>
+          <use href="#g-tree" x="76" y="44" width="38" height="38"/>
+          <use href="#g-present" x="122" y="120" width="34" height="34"/>
+          <polygon transform="translate(178 70)" points="0,-17 4,-5.5 16.2,-5.3 6.5,2.2 10,13.8 0,6.8 -10,13.8 -6.5,2.2 -16.2,-5.3 -4,-5.5" fill="#f7c24d" stroke="#d99a12" stroke-width="2.5" stroke-linejoin="round"/>
+          <path class="glint g2" d="M0,-11 L2.6,-2.6 L11,0 L2.6,2.6 L0,11 L-2.6,2.6 L-11,0 L-2.6,-2.6Z" transform="translate(150 50)" fill="#fff"/>
+          <path class="glint g4" d="M0,-11 L2.6,-2.6 L11,0 L2.6,2.6 L0,11 L-2.6,2.6 L-11,0 L-2.6,-2.6Z" transform="translate(60 100)" fill="#fff"/>
+        </svg>
+        <div class="sparkles" id="missionSparkles" aria-hidden="true"></div>
+      </div>
+      <div class="m-text">
+        <p class="mission-msg" id="missionMsg"><span class="oops">Oops!</span> Looks like Santa needs to send you on an ETO discovery mission! Explore our website, learn a little more about us, and come back for another round!</p>
+        <p class="mission-score" id="missionScore"></p>
+      </div>
+      <div class="mission-gifts" id="missionGiftsWrap" hidden>
+        <h3>Gifts you unlocked</h3>
+        <ul class="prizes" id="missionGifts"></ul>
+      </div>
+      <div class="mission-actions">
+        <a class="btn gold" id="exploreBtn" href="https://edtech.engineering.utoronto.ca/" target="_blank" rel="noopener noreferrer">Explore the ETO website</a>
+        <button class="btn" id="missionAgain" type="button">Play again</button>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <p class="foot">Trivia drawn from public content on <a href="https://edtech.engineering.utoronto.ca/" target="_blank" rel="noopener noreferrer">edtech.engineering.utoronto.ca</a> as of December 2026.</p>
+</div>
+
+<div class="scene" aria-hidden="true">
+  <div class="row">
+    <svg class="t2 hide-sm" viewBox="0 0 64 64"><use href="#g-tree"/></svg>
+    <svg class="t1 hide-sm" viewBox="0 0 64 64"><use href="#g-tree"/></svg>
+    <svg class="t3" viewBox="0 0 64 64"><use href="#g-tree"/></svg>
+    <svg class="p1" viewBox="0 0 64 64"><use href="#g-present"/></svg>
+    <svg class="t2" viewBox="0 0 64 64"><use href="#g-tree"/></svg>
+    <svg class="p1 hide-sm" viewBox="0 0 64 64"><use href="#g-present"/></svg>
+    <svg class="t1" viewBox="0 0 64 64"><use href="#g-tree"/></svg>
+    <svg class="t3 hide-sm" viewBox="0 0 64 64"><use href="#g-tree"/></svg>
+  </div>
+  <div class="bank"></div>
+</div>
+
+<script>
+var SITE = "https://edtech.engineering.utoronto.ca/";
+var SRC = {
+  home: SITE,
+  services: SITE + "services/",
+  consult: SITE + "services/schedule-an-edtech-consultation/",
+  guest: SITE + "services/request-guest-quercus-accounts/",
+  minerva: SITE + "services/access-the-minerva-safety-modules/",
+  videoEdit: SITE + "services/request-video-editing-support/",
+  special: SITE + "services/request-special-academic-filming/",
+  studio: SITE + "services/book-a-studio-filming-sessions/",
+  newCourse: SITE + "services/request-a-new-quercus-course/",
+  startStrong: SITE + "resources/start-strong-modules/",
+  startFall26: SITE + "start-strong-learning-together-sessions-fall-2026-edition/",
+  podcast: SITE + "resources/made-for-uoft-podcast/",
+  madeIntro: SITE + "introducing-m-a-d-e-for-u-of-t/",
+  ep14: SITE + "made-for-u-of-t-ep-14-confidence-and-authenticity-on-camera/",
+  ep15: SITE + "made-for-u-of-t-ep-15-multimedia-learning-today/",
+  ep16: SITE + "made-for-u-of-t-ep-16-staying-connected-beyond-the-classroom/",
+  lightboard: SITE + "why-not-try-a-lightboard-video/",
+  compare: SITE + "compare-and-select-your-tech-tools-with-our-handy-comparison-tables/",
+  quercusAug26: SITE + "quercus-updates-august-2026/",
+  newsletter: SITE + "resources/edtech-newsletter/",
+  newsletterCat: SITE + "categories/edtech-blog/edtech-newsletter/",
+  tipSep26: SITE + "newsletter/edtech-tip-sheet-september-2026/",
+  blog: SITE + "resources/edtech-blog/",
+  blogCats: SITE + "categories/edtech-blog/faculty-question-of-the-week/",
+  personLookup: SITE + "person-look-up/",
+  dpi: SITE + "lessons-learned-from-the-digital-pedagogy-institute-conference-2026/",
+  fq1022: SITE + "faculty-question-of-the-week-october-22-2026/",
+  fq0917: SITE + "faculty-question-of-the-week-september-17-2026/",
+  fq0514: SITE + "faculty-question-of-the-week-may-14-2026/",
+  fq1119: SITE + "faculty-question-of-the-week-november-19-2026/"
+};
+
+var BANK = [
+  {
+    q: "Which three words does the ETO use to describe what it wants to do for FASE faculty?",
+    a: "Inspire, support, and empower",
+    d: ["Explore, build, and launch", "Plan, teach, and assess", "Create, share, and celebrate"],
+    hint: "These three words are the big headings on the ETO homepage, and each one comes with its own explanation of what it means to the team.",
+    fact: "The ETO homepage says the office wants to inspire, support, and empower FASE faculty in the thoughtful use of educational technologies.",
+    src: SRC.home
+  },
+  {
+    q: "Which room number is the ETO filming studio, located in the Bahen Centre at 40 St George St?",
+    a: "3116",
+    d: ["3161", "2116", "1316"],
+    hint: "Bahen room codes start with “BA,” and this studio’s address is listed in the footer of every page on the ETO site.",
+    fact: "The ETO’s filming studio is at 40 St George St, Room 3116 (BA 3116) in the Bahen Centre.",
+    src: SRC.studio
+  },
+  {
+    q: "How many modules are in the self-paced Start Strong Quercus course?",
+    options: ["Four", "Five", "Six", "Eight"],
+    a: "Six",
+    hint: "Count the stops on the Start Strong journey, from Explore all the way to Launch.",
+    fact: "Start Strong has six modules: Explore, Plan, Build, Assess, Engage, and Launch.",
+    src: SRC.startStrong
+  },
+  {
+    q: "In Start Strong, which module is about reviewing and publishing your Quercus course and welcoming students?",
+    a: "Launch",
+    d: ["Explore", "Plan", "Engage"],
+    hint: "This is the last stop on the journey, right before students arrive.",
+    fact: "In the Launch module you review your course, publish it, and welcome students by explaining how to get started.",
+    src: SRC.startStrong
+  },
+  {
+    q: "In Start Strong, which module has you use and customize the FASE Quercus course template?",
+    a: "Build",
+    d: ["Explore", "Assess", "Engage"],
+    hint: "Think of construction: you’re putting together the structure of your course from a ready-made starting point.",
+    fact: "The Build module covers using and customizing the FASE Quercus course template, organizing modules, and creating accessible pages.",
+    src: SRC.startStrong
+  },
+  {
+    q: "How long are the one-on-one virtual EdTech consultations you can book with the ETO?",
+    a: "30 or 60 minutes",
+    d: ["15 or 30 minutes", "45 or 90 minutes", "20 or 40 minutes"],
+    hint: "The longer option lasts one full hour.",
+    fact: "You can book a 30-minute or a 60-minute virtual conversation, with either an educational technologist or a media expert.",
+    src: SRC.services
+  },
+  {
+    q: "How long can a guest Quercus account created through the ETO last?",
+    options: ["Up to 30 days", "Up to 100 days", "Up to 300 days", "Up to 365 days"],
+    a: "Up to 300 days",
+    hint: "These accounts are handy for external participants or for testing, and the service calls them “long-term temporary.”",
+    fact: "Guest Quercus accounts are long-term temporary accounts that can last up to 300 days.",
+    src: SRC.guest
+  },
+  {
+    q: "How many online Health and Safety courses from Minerva Canada has FASE licensed for instructors to use?",
+    options: ["Two", "Four", "Six", "Eight"],
+    a: "Four",
+    hint: "Each of these courses contains between 6 and 8 modules that can be completed in any order.",
+    fact: "FASE licenses four Minerva Canada online Health and Safety courses, each with 6 to 8 modules and optional multiple-choice quizzes.",
+    src: SRC.minerva
+  },
+  {
+    q: "What is a lightboard?",
+    a: "An LED-illuminated glass sheet used to record course content",
+    d: ["A touchscreen that grades quizzes automatically", "A projector screen that rolls down from the ceiling", "A wireless microphone built into a lectern"],
+    hint: "It’s roughly the size of a single chalkboard, and instructors write on it to explain problems, diagrams, and equations on video.",
+    fact: "A lightboard is an LED-illuminated glass sheet, roughly the size of one chalkboard, ideal for problem solving, diagrams, and equations.",
+    src: SRC.lightboard
+  },
+  {
+    q: "According to the ETO, what is a big instructional benefit of recording with a lightboard?",
+    a: "The instructor can face learners the whole time, keeping eye contact",
+    d: ["It writes the lecture notes for you", "It removes the need for a camera", "It makes every video exactly one minute long"],
+    hint: "Think about what happens to eye contact when an instructor turns their back to write on a traditional chalkboard.",
+    fact: "With a lightboard the instructor faces the camera the entire time, so there is no loss of eye contact and viewers feel more connected.",
+    src: SRC.lightboard
+  },
+  {
+    q: "Which professor is shown using the lightboard in the ETO’s “Why not try a Lightboard Video?” post?",
+    a: "Prof. Marianne Touchie",
+    d: ["Prof. Marianne Hatzopoulou", "Prof. Chirag Variawa", "Prof. Richard Mayer"],
+    hint: "Her lightboard video is part of the Building Science Fundamentals Module project.",
+    fact: "Prof. Marianne Touchie appears in the post, and her video is available in the Building Science Fundamentals Module project.",
+    src: SRC.lightboard
+  },
+  {
+    q: "What does the “M.A.D.E.” in MADE for U of T stand for?",
+    a: "Media And Design in Education",
+    d: ["Media And Digital Engineering", "Making Academic Designs Easy", "Modern Active Digital Education"],
+    hint: "It began as a Microsoft Team that brings together U of T staff who work in, or are interested in, the media and design space.",
+    fact: "M.A.D.E. stands for Media And Design in Education. It started as a Microsoft Team for U of T staff in the media and design space.",
+    src: SRC.madeIntro
+  },
+  {
+    q: "The ETO announced MADE in September 2021. In which month was its first official meeting held?",
+    options: ["September", "October", "November", "December"],
+    a: "November",
+    hint: "It was a Tuesday-morning meeting, held about seven weeks after the announcement.",
+    fact: "The announcement was posted on September 22, 2021, and the first official meeting was on Tuesday, November 9, from 9:30 to 10:00 am.",
+    src: SRC.madeIntro
+  },
+  {
+    q: "Who produces the MADE for U of T podcast?",
+    a: "Inga",
+    d: ["Marcus", "Priya", "Elena"],
+    hint: "She’s one of the three ETO team members who shared takeaways from the 2026 Digital Pedagogy Institute Conference.",
+    fact: "The podcast page says the MADE podcast is produced by Inga and features interviews with instructors, industry experts, and MADE community members.",
+    src: SRC.podcast
+  },
+  {
+    q: "Prof. Chirag Variawa appeared on MADE for U of T. How does he stay connected with students outside of class?",
+    a: "With social media and video",
+    d: ["With handwritten postcards", "With a daily radio show", "With reindeer-delivered mail"],
+    hint: "Think of the places many students already scroll and watch every day.",
+    fact: "In Ep. 16, “Staying connected beyond the classroom,” Prof. Variawa explains how he uses social media and video.",
+    src: SRC.ep16
+  },
+  {
+    q: "Which leading scholar of multimedia learning, from UC Santa Barbara, was the guest on Ep. 15 of MADE for U of T?",
+    a: "Richard Mayer",
+    d: ["Luke Hobson", "Curtis Frye", "Jon Ippolito"],
+    hint: "His episode asks what multimedia learning looks like today.",
+    fact: "Ep. 15 features Richard Mayer, Distinguished Professor of Psychology at UC Santa Barbara, on the science of learning and educational multimedia.",
+    src: SRC.ep15
+  },
+  {
+    q: "In Ep. 08 of MADE for U of T, how did the team learn more about the AI chatbot ChatGPT?",
+    a: "By “chatting” with ChatGPT itself",
+    d: ["By interviewing a robot vacuum cleaner", "By challenging Santa to a trivia contest", "By asking it to grade a Crowdmark exam"],
+    hint: "The episode’s title ends with a playful twist about who the team was chatting with.",
+    fact: "Ep. 08 is called “Chatting about ChatGPT…with ChatGPT,” and the team learned about the chatbot by chatting with it directly.",
+    src: SRC.podcast
+  },
+  {
+    q: "Laura Hepes shared tips for feeling at ease in on-camera interviews on MADE Ep. 14. Which company did she found?",
+    a: "Iceberg Media Productions",
+    d: ["Snowdrift Studios", "Northern Lights Media", "Polar Pictures Inc."],
+    hint: "The company’s name sounds like something a ship’s captain would want to avoid.",
+    fact: "Laura Hepes is the founder and executive producer at Iceberg Media Productions.",
+    src: SRC.ep14
+  },
+  {
+    q: "The very first MADE for U of T episode featured Prof. Marianne Hatzopoulou. What was it about?",
+    a: "Pivoting to a virtual video shoot",
+    d: ["Building a lightboard from scratch", "Choosing a teleprompter app", "Recording a podcast on a snowy day"],
+    hint: "The episode description mentions a “pivot” in how a video was filmed.",
+    fact: "Ep. 01 covers Prof. Hatzopoulou’s experience pivoting to a virtual video shoot.",
+    src: SRC.podcast
+  },
+  {
+    q: "In the ETO’s post about its tool comparison tables, which warm drink are readers imagining they’re sipping over the holidays?",
+    a: "Hot chocolate",
+    d: ["Eggnog", "Mulled cider", "Peppermint tea"],
+    hint: "It’s a cozy, sweet drink that’s often topped with marshmallows.",
+    fact: "The post opens by picturing you relaxing over the holidays, sipping hot chocolate, and finally deciding on an annotation tool.",
+    src: SRC.compare
+  },
+  {
+    q: "Which of these tools is reviewed in the ETO’s comparison guide for collaborative annotation tools?",
+    a: "Perusall",
+    d: ["Mentimeter", "Gradescope", "Padlet"],
+    hint: "It’s a tool where students read and annotate texts together.",
+    fact: "The collaborative annotation guide reviews Hypothesis, Perusall, and Library Reading List (Leganto).",
+    src: SRC.compare
+  },
+  {
+    q: "Which two tools does the ETO’s “Compare and select your scheduling tool” guide review?",
+    a: "Quercus Calendar Scheduler and Microsoft Bookings",
+    d: ["Doodle and Calendly", "Google Calendar and Trello", "Zoom and Padlet"],
+    hint: "One of the two is built into Quercus, and the other is a Microsoft tool.",
+    fact: "The scheduling tool guide reviews the Quercus Calendar Scheduler and Microsoft Bookings, according to the ETO’s comparison tables post.",
+    src: SRC.compare
+  },
+  {
+    q: "The new Crowdmark grading interface became the default on July 15, 2026. In which month did its beta testing begin?",
+    options: ["March 2025", "November 2025", "January 2026", "May 2026"],
+    a: "November 2025",
+    hint: "The beta ran for roughly eight months before the switch.",
+    fact: "The new interface replaced the legacy one on July 15, 2026, after a beta period that began in November 2025.",
+    src: SRC.quercusAug26
+  },
+  {
+    q: "According to the August 2026 Quercus Updates post, when is the Quercus ePortfolios (Legacy) tool scheduled to retire?",
+    options: ["August 31, 2026", "December 25, 2026", "December 30, 2026", "January 15, 2027"],
+    a: "December 30, 2026",
+    hint: "It falls the day before New Year’s Eve.",
+    fact: "The retirement date for Quercus ePortfolios (Legacy) was extended to December 30, 2026.",
+    src: SRC.quercusAug26
+  },
+  {
+    q: "Which tool was announced as reaching the end of its life cycle in August 2026 in the ETO’s Quercus Updates?",
+    a: "Quizzical",
+    d: ["Crowdmark", "Kahoot!", "Microsoft Bookings"],
+    hint: "Its name sounds like a quiz with a curious twist.",
+    fact: "Quizzical is no longer actively supported, and instructors were asked to export their questions and grades and move to another tool.",
+    src: SRC.quercusAug26
+  },
+  {
+    q: "The new Quercus Portfolio tool lets instructors create which two kinds of portfolios?",
+    a: "Evaluation and Showcase portfolios",
+    d: ["Draft and Final portfolios", "Public and Private portfolios", "Student and Teacher portfolios"],
+    hint: "One kind is for structured assessment, and the other is for presenting and sharing work.",
+    fact: "Evaluation Portfolios support structured assessment, and Showcase Portfolios are for presenting and sharing work.",
+    src: SRC.quercusAug26
+  },
+  {
+    q: "Which blog category on the ETO website has the most posts?",
+    a: "Quercus and Academic Toolbox",
+    d: ["Best Practices", "EdTech Events", "MADE Podcast"],
+    hint: "Think of the learning platform most FASE instructors use every day.",
+    fact: "In the site’s blog category list, Quercus and Academic Toolbox is the largest group, with well over a hundred posts as of December 2026.",
+    src: SRC.blogCats
+  },
+  {
+    q: "What is the name of the ETO’s monthly newsletter?",
+    a: "FASE EdTech Tip Sheet",
+    d: ["The Quercus Quarterly", "The EdTech Gazette", "ETO Weekly Digest"],
+    hint: "Its name promises quick, handy pointers.",
+    fact: "The ETO’s monthly newsletter is the FASE EdTech Tip Sheet, which compiles what is happening in EdTech across FASE and the University.",
+    src: SRC.newsletter
+  },
+  {
+    q: "Which line-up was featured in the September 2026 FASE EdTech Tip Sheet?",
+    a: "Course Prep | DPI Conference Highlights | New MADE Podcast",
+    d: ["Training Sessions | New ETO Guide | Behind-The-Scenes", "Start Strong with Quercus | New Guide | Visit with ETO Offices and Studio", "Snow Days | Holiday Baking | Reindeer Games"],
+    hint: "This issue shared highlights from a conference with a three-letter acronym.",
+    fact: "The September 2026 issue covered course prep, highlights from the DPI conference, and a new MADE podcast episode.",
+    src: SRC.tipSep26
+  },
+  {
+    q: "Which festive feature appeared in a past ETO newsletter issue alongside “End-of-term Quercus Course Wrap up” and “Minerva Safety Modules”?",
+    a: "ETO Holiday Gift Guide",
+    d: ["Santa’s Gradebook Workshop", "The Quercus Advent Calendar", "Snow Day Survival Kit"],
+    hint: "Think of something people browse in December when shopping for everyone on their list.",
+    fact: "One past newsletter issue featured an end-of-term Quercus course wrap-up, an ETO Holiday Gift Guide, and Minerva Safety Modules.",
+    src: SRC.newsletterCat
+  },
+  {
+    q: "Where on the ETO website can you look up a project by the name of someone who worked on it?",
+    a: "Person Look up",
+    d: ["Studio Finder", "Podcast Search", "Quercus Directory"],
+    hint: "It lives in the Projects menu, right beside the Project Catalog.",
+    fact: "The Projects menu includes the Project Catalog and Person Look up, where you can find a project by the name of someone who worked on it.",
+    src: SRC.personLookup
+  },
+  {
+    q: "What can the ETO’s video editing support service do to videos you plan to reuse in your course?",
+    a: "Remove references to previous terms and dates",
+    d: ["Compose a custom theme song", "Translate them into a dozen languages", "Replace the instructor with an animated character"],
+    hint: "The service is about polishing existing videos so they work for a new term.",
+    fact: "The ETO can edit out references to previous terms and dates, remove pauses or student activities, add polish, and re-upload to your video host.",
+    src: SRC.videoEdit
+  },
+  {
+    q: "Which event is a great fit for the ETO’s Special Academic Filming service?",
+    a: "A guest speaker or special seminar",
+    d: ["A family wedding", "A weekend hockey game", "A holiday office party"],
+    hint: "It’s for course-related content that isn’t part of a regular lecture.",
+    fact: "Special Academic Filming is great for a guest speaker or special seminar. The ETO focuses on filming that is academic in nature.",
+    src: SRC.special
+  },
+  {
+    q: "Besides lightboard, chalkboard, and self-recording, which filming technique does the ETO studio support?",
+    a: "Greenscreen filming",
+    d: ["Underwater filming", "Drone filming", "Stop-motion puppetry"],
+    hint: "Weather reporters use this trick to appear in front of a map.",
+    fact: "The studio supports self-recording, greenscreen, lightboard, and chalkboard filming, plus other techniques.",
+    src: SRC.studio
+  },
+  {
+    q: "What kinds of activities is the “Request a New Quercus Course” service often used for?",
+    a: "Co-curricular activities",
+    d: ["Cafeteria menu planning", "Parking permit requests", "Campus snow-removal schedules"],
+    hint: "These activities happen alongside regular academic courses.",
+    fact: "The service creates a permanent, non-ROSI course, often for co-curricular activities, and a faculty or staff member must be enrolled.",
+    src: SRC.newCourse
+  },
+  {
+    q: "In the October 22, 2026 Faculty Question of the Week, an instructor found an error in which type of Quercus quiz question?",
+    a: "A Formula question",
+    d: ["A Matching question", "An Essay question", "A Fill-in-the-blank question"],
+    hint: "This kind of question calculates its answers using variables.",
+    fact: "The instructor found an error in a Formula question after students had finished the quiz and asked whether grades could be adjusted.",
+    src: SRC.fq1022
+  },
+  {
+    q: "In the September 17, 2026 Faculty Question of the Week, an instructor wanted to combine multiple what into one course?",
+    a: "Quercus course sections",
+    d: ["Gradebooks", "Zoom meetings", "Discussion boards"],
+    hint: "Think of the separate class groups that can all belong to one course.",
+    fact: "The question asked whether multiple Quercus course sections could be combined into one course without re-creating the content.",
+    src: SRC.fq0917
+  },
+  {
+    q: "In the May 14, 2026 Faculty Question of the Week, an instructor asked about deleting or replacing an originally scanned and uploaded what in Crowdmark Administered assessments?",
+    a: "Booklet",
+    d: ["Rubric", "Answer key", "Syllabus"],
+    hint: "It’s the paper packet students fill in during an in-person exam.",
+    fact: "The question asked whether you can delete or replace an originally scanned and uploaded booklet in Crowdmark Administered assessments.",
+    src: SRC.fq0514
+  },
+  {
+    q: "In the November 19, 2026 Faculty Question of the Week, an instructor asked whether they can control when students see what in Quercus?",
+    a: "Peer review feedback",
+    d: ["The final exam schedule", "Gradebook colour themes", "Zoom recordings"],
+    hint: "It involves students reviewing each other’s work.",
+    fact: "The question asked whether you can control when students see peer review feedback in Quercus.",
+    src: SRC.fq1119
+  },
+  {
+    q: "How many ETO team members shared their takeaways in the post about the 2026 Digital Pedagogy Institute Conference?",
+    options: ["Two", "Three", "Four", "Five"],
+    a: "Three",
+    hint: "Count the names in the post’s one-line summary on the blog page.",
+    fact: "Inga, James, and Yun discuss their key takeaways from the 2026 Digital Pedagogy Institute Conference.",
+    src: SRC.dpi
+  },
+  {
+    q: "When an instructor’s “talking head” footage needs extra visuals to support the narration, what is that supporting footage commonly called?",
+    a: "B-roll",
+    d: ["A-roll", "Yule-roll", "Cinnamon roll"],
+    hint: "It’s named after a letter, and it plays second fiddle to the main footage.",
+    fact: "The ETO’s B-roll post explains how intercutting supporting video helps when a talking head can only get you so far.",
+    src: SRC.blog
+  },
+  {
+    q: "The Start Strong: Learning Together sessions for Fall 2026 were offered in person in the ETO Studio and online using which platform?",
+    a: "MS Teams",
+    d: ["Zoom", "Google Meet", "Webex"],
+    hint: "It’s the same kind of platform MADE started on back in 2021.",
+    fact: "The Fall 2026 sessions were offered online via MS Teams and in person in the ETO Studio. (The Winter 2026 edition used Zoom.)",
+    src: SRC.startFall26
+  }
+];
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var NS = "http://www.w3.org/2000/svg";
+  var TOTAL = 10;
+  var MISSION_BELOW = 3;   /* a score below this skips the gift box and shows the "discovery mission" screen */
+  /* Optional: text shown under the grand-prize message, e.g. how to claim a real prize. Leave "" for none. */
+  var GRAND_PRIZE_NOTE = "";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Ten gifts, so every correct answer in a game unlocks a different one */
+  var GIFTS = [
+    { id: "present",  name: "Wrapped present",     line: "A beautifully wrapped present!" },
+    { id: "ornament", name: "Shiny ornament",      line: "A shiny ornament for the tree!" },
+    { id: "ginger",   name: "Gingerbread cookie",  line: "A fresh-baked gingerbread cookie!" },
+    { id: "cane",     name: "Candy cane",          line: "A sweet, striped candy cane!" },
+    { id: "flake",    name: "Sparkly snowflake",   line: "A one-of-a-kind snowflake!" },
+    { id: "tree",     name: "Mini Christmas tree", line: "A merry mini Christmas tree!" },
+    { id: "reindeer", name: "Friendly reindeer",   line: "A friendly reindeer with a glowing nose!" },
+    { id: "stocking", name: "Christmas stocking",  line: "A stocking stuffed with cheer!" },
+    { id: "snowman",  name: "Jolly snowman",       line: "A jolly snowman in a cozy scarf!" },
+    { id: "bell",     name: "Jingle bell",         line: "A golden jingle bell. Jingle, jingle!" }
+  ];
+
+  var GOOD = ["Ho ho ho, that’s right!", "Jingle-bell perfect!", "Merry and correct!", "Sleigh-ing it!", "Nailed it!"];
+  var BAD = ["Oh, snowballs! Not this time.", "So close! That one slid down the chimney.", "Not quite, but the holiday spirit counts!"];
+
+  /* One entry per possible score, 0 to 10 */
+  var RESULTS = [
+    { title: "Fresh snowfall", msg: "No gifts yet, but a brand new set of ten questions is waiting. Grab some cocoa and try again!" },
+    { title: "Snow problem!", msg: "Every great elf starts somewhere. Play again and let the hints help you out." },
+    { title: "Snow problem!", msg: "A good start! Play again for a fresh set of questions and more gifts." },
+    { title: "Warming up by the fire", msg: "You’re getting toasty. A little more time with the ETO site and you’ll be unstoppable." },
+    { title: "Warming up by the fire", msg: "Nice work so far! Play again to fill up your gift shelf." },
+    { title: "Cookie crumbs and cheer", msg: "Right in the middle of the tree, with plenty of holiday spirit. Try again for more gifts!" },
+    { title: "Jolly good effort!", msg: "More than halfway up the tree. Nice work!" },
+    { title: "Merry and bright!", msg: "A very solid score! You know your way around the ETO." },
+    { title: "Candy cane champion!", msg: "A fantastic score. The ETO team would be proud." },
+    { title: "Santa’s head elf!", msg: "Just one away from perfect! Play again and go for the grand prize." },
+    { title: "ETO Christmas Superstar!", msg: "A perfect 10 out of 10, every gift in the collection, and the Christmas crown. The ETO team is cheering for you!" }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function rand(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = rand(i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pickOne(arr) { return arr[rand(arr.length)]; }
+  function svgIcon(id, cls) {
+    var s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 64 64");
+    s.setAttribute("aria-hidden", "true");
+    if (cls) s.setAttribute("class", cls);
+    var u = document.createElementNS(NS, "use");
+    u.setAttribute("href", "#g-" + id);
+    s.appendChild(u);
+    return s;
+  }
+
+  /* ---------- Sound: everything is synthesized with the Web Audio API (no audio files) ---------- */
+  var Sound = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var KEY = "etoHolidayTrivia.muted";
+    var ctx = null, master = null, musicBus = null, sfxBus = null, tickBus = null, noiseBuf = null, timer = null;
+    var muted = false;
+    var track = null;                       // the looping music track being scheduled
+    var grid = { base: 0, spb: 60 / 96 };   // beat grid of the calm track, used to lock the ticking to the music
+    var think = { on: false, since: 0, div: 1, n: 0 };
+    var lastPop = 0;
+    var MASTER = 0.6, MUSIC_CALM = 0.5, MUSIC_THINK = 0.36, MUSIC_GRAND = 0.8;
+
+    try { muted = window.localStorage.getItem(KEY) === "1"; } catch (e) { /* storage unavailable */ }
+
+    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function ready() { return !!ctx && !muted && ctx.state === "running"; }
+
+    function ensure() {
+      if (!AC) return false;
+      if (ctx) return true;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : MASTER;
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.ratio.value = 4; comp.attack.value = 0.005; comp.release.value = 0.2;
+      master.connect(comp); comp.connect(ctx.destination);
+      musicBus = ctx.createGain(); musicBus.gain.value = MUSIC_CALM; musicBus.connect(master);
+      sfxBus = ctx.createGain(); sfxBus.gain.value = 0.8; sfxBus.connect(master);
+      tickBus = ctx.createGain(); tickBus.gain.value = 0.6; tickBus.connect(master);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      timer = setInterval(pump, 50);
+      if (muted) ctx.suspend();
+      return true;
+    }
+    function unlock() {
+      if (!ensure()) return false;
+      if (!muted && ctx.state !== "running") ctx.resume();
+      return true;
+    }
+
+    /* ----- instruments ----- */
+    function env(g, t, a, peak, d) {
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(peak, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+    }
+    function bell(t, midi, dur, vel, bus) {
+      var f = hz(midi);
+      var g = ctx.createGain(); g.connect(bus || musicBus);
+      env(g, t, 0.004, vel, dur);
+      var o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = f;
+      var o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = f * 2.76;
+      var g2 = ctx.createGain(); g2.gain.value = 0.18;
+      o1.connect(g); o2.connect(g2); g2.connect(g);
+      o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+    }
+    function soft(t, midi, dur, vel, type, bus, attack) {
+      var g = ctx.createGain(); g.connect(bus || musicBus);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vel, t + (attack || 0.03));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      var o = ctx.createOscillator(); o.type = type || "triangle"; o.frequency.value = hz(midi);
+      o.connect(g); o.start(t); o.stop(t + dur + 0.05);
+    }
+    function jingle(t, vel, bus) {
+      var b = bus || musicBus;
+      var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+      var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 6500;
+      var g = ctx.createGain(); env(g, t, 0.002, vel * 0.5, 0.07);
+      src.connect(hp); hp.connect(g); g.connect(b);
+      src.start(t, Math.random() * 0.5, 0.12);
+      [3300, 4400, 5800].forEach(function (f) {
+        var o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f * (0.985 + Math.random() * 0.03);
+        var og = ctx.createGain(); env(og, t, 0.002, vel * 0.12, 0.13);
+        o.connect(og); og.connect(b); o.start(t); o.stop(t + 0.2);
+      });
+    }
+    function noiseBurst(t, dur, freq, q, vel, bus, type) {
+      var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+      var f = ctx.createBiquadFilter(); f.type = type || "bandpass"; f.frequency.value = freq; f.Q.value = q || 0.8;
+      var g = ctx.createGain(); env(g, t, 0.004, vel, dur);
+      src.connect(f); f.connect(g); g.connect(bus || sfxBus);
+      src.start(t, Math.random() * 0.4, dur + 0.1);
+    }
+    /* the playful "di-da": a high wood-block tick, then a lower tock */
+    function tick(t, hi, scale) {
+      var f = hi ? 1500 : 1050, s = scale || 1;
+      var o = ctx.createOscillator(); o.type = "triangle";
+      o.frequency.setValueAtTime(f * 1.25, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.02);
+      var g = ctx.createGain(); env(g, t, 0.001, (hi ? 0.2 : 0.15) * s, 0.06);
+      o.connect(g); g.connect(tickBus); o.start(t); o.stop(t + 0.1);
+      var o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = f * 0.5;
+      var g2 = ctx.createGain(); env(g2, t, 0.001, 0.12 * s, 0.035);
+      o2.connect(g2); g2.connect(tickBus); o2.start(t); o2.stop(t + 0.08);
+    }
+
+    /* ----- music ----- */
+    /* Calm: an original music-box loop (C - Am - F - G), 96 bpm, 8 bars */
+    function calmEvents() {
+      var ev = [], spb = 60 / 96;
+      var chords = [
+        { root: 48, arp: [72, 76, 79, 84], tri: [60, 64, 67] },
+        { root: 45, arp: [69, 72, 76, 81], tri: [57, 60, 64] },
+        { root: 53, arp: [72, 77, 81, 84], tri: [57, 60, 65] },
+        { root: 43, arp: [71, 74, 79, 83], tri: [55, 59, 62] }
+      ];
+      var pat = [0, 1, 2, 3, 2, 1, 2, 3];
+      function add(b, f) { ev.push({ b: b, f: f }); }
+      function bar(n) {
+        var c = chords[n % 4], b0 = n * 4, hi = n >= 4 ? 12 : 0;
+        add(b0, function (t) { c.tri.forEach(function (m) { soft(t, m, spb * 3.8, 0.05, "sine", null, 0.12); }); });
+        add(b0, function (t) { soft(t, c.root, spb * 1.6, 0.2); });
+        add(b0 + 2, function (t) { soft(t, c.root + 7, spb * 1.4, 0.14); });
+        add(b0 + 1, function (t) { jingle(t, 0.05); });
+        add(b0 + 3, function (t) { jingle(t, 0.05); });
+        for (var k = 0; k < 8; k++) {
+          (function (k) {
+            add(b0 + k * 0.5, function (t) { bell(t, c.arp[pat[k]] + (k === 7 ? hi : 0), 0.9, k % 4 === 0 ? 0.13 : 0.09); });
+          })(k);
+        }
+      }
+      for (var n = 0; n < 8; n++) bar(n);
+      ev.sort(function (a, b) { return a.b - b.b; });
+      return ev;
+    }
+    /* Grand prize: "Jingle Bells" (public domain, 1857), brighter and faster, with sleigh bells, 132 bpm */
+    function grandEvents() {
+      var ev = [], spb = 60 / 132;
+      var A = [[[76,1],[76,1],[76,2]], [[76,1],[76,1],[76,2]], [[76,1],[79,1],[72,1.5],[74,0.5]], [[76,4]]];
+      var M = A.concat([
+        [[77,1],[77,1],[77,1.5],[77,0.5]], [[77,1],[76,1],[76,1],[76,0.5],[76,0.5]], [[74,1],[74,1],[76,1],[74,1]], [[79,4]]
+      ], A, [
+        [[77,1],[77,1],[77,1],[77,1]], [[77,1],[76,1],[76,1],[76,0.5],[76,0.5]], [[79,1],[79,1],[77,1],[74,1]], [[72,4]]
+      ]);
+      var C = { c: { root: 48, fifth: 55, tri: [60, 64, 67] }, f: { root: 53, fifth: 60, tri: [60, 65, 69] }, g: { root: 55, fifth: 62, tri: [59, 62, 67] } };
+      var prog = ["c","c","c","c","f","c","g","g", "c","c","c","c","f","c","g","c"];
+      function add(b, f) { ev.push({ b: b, f: f }); }
+      for (var n = 0; n < 16; n++) {
+        (function (n) {
+          var b0 = n * 4, ch = C[prog[n]], pos = b0;
+          M[n].forEach(function (nd) {
+            var m = nd[0], d = nd[1];
+            add(pos, function (t) { bell(t, m, Math.min(1.1, d * spb * 1.5 + 0.25), 0.2); bell(t, m + 12, 0.5, 0.06); });
+            pos += d;
+          });
+          add(b0, function (t) { soft(t, ch.root, spb * 1.7, 0.22); });
+          add(b0 + 2, function (t) { soft(t, ch.fifth, spb * 1.5, 0.16); });
+          add(b0 + 1, function (t) { ch.tri.forEach(function (m) { soft(t, m, spb * 0.45, 0.05); }); });
+          add(b0 + 3, function (t) { ch.tri.forEach(function (m) { soft(t, m, spb * 0.45, 0.05); }); });
+          if (n % 4 === 3) {
+            [84, 88, 91, 96].forEach(function (m, k) {
+              add(b0 + 3 + k * 0.25, function (t) { bell(t, m, 0.7, 0.1); });
+            });
+          }
+        })(n);
+      }
+      for (var k = 0; k < 128; k++) {
+        (function (k) { add(k * 0.5, function (t) { jingle(t, k % 2 === 0 ? 0.16 : 0.09); }); })(k);
+      }
+      ev.sort(function (a, b) { return a.b - b.b; });
+      return ev;
+    }
+
+    function playTrack(name, delay) {
+      if (!ensure()) return;
+      if (track && track.name === name) return;
+      var start = ctx.currentTime + (delay == null ? 0.1 : delay);
+      if (name === "calm") {
+        track = { name: name, events: calmEvents(), len: 32, spb: 60 / 96, start: start, i: 0 };
+        grid.base = start; grid.spb = 60 / 96;
+        musicBus.gain.setTargetAtTime(think.on ? MUSIC_THINK : MUSIC_CALM, ctx.currentTime, 0.4);
+      } else {
+        track = { name: name, events: grandEvents(), len: 64, spb: 60 / 132, start: start, i: 0 };
+        musicBus.gain.setTargetAtTime(MUSIC_GRAND, ctx.currentTime, 0.3);
+      }
+    }
+
+    /* The scheduler runs every 50 ms and books notes a little ahead of time */
+    function pump() {
+      if (!ctx || ctx.state !== "running") return;
+      var now = ctx.currentTime, ahead = now + 0.25;
+      if (track) {
+        for (var guard = 0; guard < 400; guard++) {
+          if (track.i >= track.events.length) { track.i = 0; track.start += track.len * track.spb; }
+          var e = track.events[track.i];
+          var t = track.start + e.b * track.spb;
+          if (t > ahead) break;
+          if (t >= now - 0.05) e.f(Math.max(t, now));
+          track.i++;
+        }
+      }
+      if (think.on && track && track.name === "calm") {
+        var step = grid.spb / think.div;
+        for (var g = 0; g < 24; g++) {
+          var tt = grid.base + think.n * step;
+          if (tt > ahead) break;
+          if (tt >= now) tick(tt, think.n % 2 === 0, think.div === 2 ? 0.7 : 1);
+          think.n++;
+        }
+        if (think.div === 1 && now - think.since > 20) {   // a little suspense: ticks speed up after 20 s
+          think.div = 2;
+          think.n = Math.max(0, Math.ceil((ahead - grid.base) / (grid.spb / 2)));
+        }
+      }
+    }
+
+    /* ----- effects ----- */
+    function chime(t0, notes, gap, vel, dur) {
+      notes.forEach(function (m, i) { bell(t0 + i * gap, m, dur || 0.9, vel, sfxBus); });
+    }
+    var PENTA = [84, 86, 88, 91, 93, 96, 98, 100];
+
+    function setMuted(m) {
+      muted = !!m;
+      try { window.localStorage.setItem(KEY, muted ? "1" : "0"); } catch (e) { /* ignore */ }
+      if (!ctx) return;
+      if (muted) {
+        master.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+        setTimeout(function () { if (muted && ctx) ctx.suspend(); }, 150);
+      } else {
+        ctx.resume();
+        master.gain.setTargetAtTime(MASTER, ctx.currentTime, 0.05);
+      }
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!ctx) return;
+      if (document.hidden) ctx.suspend();
+      else if (!muted) ctx.resume();
+    });
+
+    return {
+      begin: function () { if (unlock()) playTrack("calm", 0.1); },
+      toggle: function () { unlock(); setMuted(!muted); return muted; },
+      isMuted: function () { return muted; },
+      thinkStart: function () {
+        if (!ctx) return;
+        think.on = true; think.since = ctx.currentTime; think.div = 1;
+        think.n = Math.max(0, Math.ceil((ctx.currentTime + 0.1 - grid.base) / grid.spb));
+        if (track && track.name === "calm") musicBus.gain.setTargetAtTime(MUSIC_THINK, ctx.currentTime, 0.3);
+      },
+      thinkStop: function () {
+        think.on = false;
+        if (ctx && track && track.name === "calm") musicBus.gain.setTargetAtTime(MUSIC_CALM, ctx.currentTime, 0.3);
+      },
+      select: function () { if (ready()) bell(ctx.currentTime, 84, 0.18, 0.07, sfxBus); },
+      hint: function () { if (!ready()) return; var t = ctx.currentTime; bell(t, 88, 0.7, 0.16, sfxBus); bell(t + 0.12, 93, 0.9, 0.14, sfxBus); },
+      correct: function () {
+        if (!ready()) return; var t = ctx.currentTime;
+        chime(t, [72, 76, 79, 84], 0.09, 0.19); bell(t + 0.42, 96, 0.8, 0.08, sfxBus);
+      },
+      wrong: function () {
+        if (!ready()) return; var t = ctx.currentTime;
+        soft(t, 67, 0.45, 0.12, "sine", sfxBus); soft(t + 0.2, 62, 0.6, 0.1, "sine", sfxBus);
+      },
+      gift: function () {
+        if (!ready()) return; var t = ctx.currentTime;
+        chime(t, [84, 86, 88, 91, 93, 96], 0.055, 0.12, 0.6);
+      },
+      giftLand: function () { if (!ready()) return; var t = ctx.currentTime; bell(t, 96, 0.6, 0.15, sfxBus); bell(t + 0.08, 100, 0.5, 0.1, sfxBus); },
+      finish: function (score) {
+        if (!ready()) return; var t = ctx.currentTime;
+        if (score >= 7) {
+          chime(t, [72, 76, 79, 84, 88, 91, 96], 0.1, 0.22, 1.0);
+          [60, 64, 67].forEach(function (m) { soft(t + 0.5, m, 1.6, 0.08, "sine", sfxBus, 0.1); });
+        } else {
+          chime(t, [72, 79, 84], 0.16, 0.16, 0.9);
+        }
+      },
+      charge: function () {
+        if (!ready()) return; var t = ctx.currentTime;
+        var o = ctx.createOscillator(); o.type = "sawtooth";
+        o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(1300, t + 1.4);
+        var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(600, t); lp.frequency.exponentialRampToValueAtTime(4200, t + 1.4);
+        var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.07, t + 1.3); g.gain.linearRampToValueAtTime(0.0001, t + 1.45);
+        o.connect(lp); lp.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + 1.5);
+        var at = 0;
+        for (var k = 0; k < 14; k++) { tick(t + at, k % 2 === 0, 0.9); at += Math.max(0.05, 0.2 - k * 0.012); }
+        [84, 88, 91, 96, 100].forEach(function (m, i) { bell(t + 0.25 + i * 0.25, m, 0.8, 0.08, sfxBus); });
+      },
+      boom: function (full) {
+        if (!ready()) { playTrack("grand", 0.2); return; }
+        var t = ctx.currentTime, k0 = full ? 1 : 0.75;
+        noiseBurst(t, 1.6, 4500, 0.5, 0.13 * k0, sfxBus, "highpass");
+        var th = ctx.createOscillator(); th.type = "sine";
+        th.frequency.setValueAtTime(95, t); th.frequency.exponentialRampToValueAtTime(40, t + 0.5);
+        var tg = ctx.createGain(); env(tg, t, 0.005, 0.22 * k0, 0.5);
+        th.connect(tg); tg.connect(sfxBus); th.start(t); th.stop(t + 0.6);
+        chime(t + 0.05, [72, 76, 79, 84, 88, 91, 96], 0.075, 0.15 * k0, 1.4);
+        [60, 64, 67, 72].forEach(function (m) { soft(t + 0.05, m, 2.0, 0.07, "sine", sfxBus, 0.08); });
+        for (var k = 0; k < (full ? 14 : 9); k++) bell(t + 0.6 + k * 0.05, PENTA[k % PENTA.length] + (k > 7 ? 12 : 0), 0.7, 0.055, sfxBus);
+        playTrack("grand", 1.0);
+      },
+      mission: function () {
+        if (!ensure()) return;
+        playTrack("grand", 0.6);
+        musicBus.gain.setTargetAtTime(0.55, ctx.currentTime, 0.3);   /* softer than the grand-prize party */
+        if (ready()) chime(ctx.currentTime, [72, 79, 84, 88], 0.14, 0.15, 1.0);
+      },
+      revealPing: function (i) {
+        if (!ready()) return; var t = ctx.currentTime;
+        bell(t, PENTA[i % PENTA.length], 0.7, 0.13, sfxBus);
+        bell(t + 0.06, PENTA[(i + 2) % PENTA.length] + 12, 0.5, 0.06, sfxBus);
+      },
+      crown: function () {
+        if (!ready()) return; var t = ctx.currentTime;
+        chime(t, [72, 79, 84, 88, 91, 96, 100], 0.09, 0.15, 1.6);
+        [60, 67, 72, 76].forEach(function (m) { soft(t, m, 2.4, 0.07, "sine", sfxBus, 0.1); });
+      },
+      pop: function () {
+        if (!ready()) return; var t = ctx.currentTime;
+        if (t - lastPop < 0.12) return;
+        lastPop = t;
+        noiseBurst(t, 0.09, 1800, 1.2, 0.11, sfxBus);
+        bell(t + 0.02, 96 + Math.floor(Math.random() * 8), 0.5, 0.045, sfxBus);
+      },
+      sleigh: function () {
+        if (!ready()) return; var t = ctx.currentTime;
+        for (var k = 0; k < 10; k++) jingle(t + k * 0.15 + Math.random() * 0.03, 0.25 * (1 - k / 14), sfxBus);
+      },
+      /* read-only snapshot, handy for automated checks */
+      state: function () { return { muted: muted, ctx: ctx ? ctx.state : "none", mode: track ? track.name : "off", thinking: think.on }; }
+    };
+  })();
+
+  /* ---------- Decorations ---------- */
+  var snowMode = "normal";
+  function makeBulbs() {
+    var ul = $("bulbs");
+    var count = Math.max(14, Math.min(34, Math.round(window.innerWidth / 30)));
+    ul.replaceChildren();
+    for (var i = 0; i < count; i++) ul.appendChild(el("li"));
+  }
+  /* mode "grand": dense snow in front of the page, mixed with falling gold sparkles */
+  function makeSnow(mode) {
+    snowMode = mode || "normal";
+    var grand = snowMode === "grand";
+    var box = $("snow");
+    box.replaceChildren();
+    box.classList.toggle("heavy", snowMode !== "normal");
+    if (reduceMotion) return;
+    var small = window.innerWidth < 640;
+    var festive = snowMode === "festive";
+    var n = grand ? (small ? 70 : 130) : festive ? (small ? 46 : 80) : (small ? 24 : 46);
+    var glyphs = (grand || festive) ? ["❄", "❅", "❆", "❄", "✦", "✧"] : ["❄", "❄", "✻"];
+    for (var i = 0; i < n; i++) {
+      var g = pickOne(glyphs);
+      var f = el("span", "flake" + (g === "✦" || g === "✧" ? " gold" : ""), g);
+      f.style.left = rand(100) + "%";
+      f.style.fontSize = (10 + rand(grand ? 24 : 15)) + "px";
+      f.style.opacity = (0.5 + rand(50) / 100).toFixed(2);
+      f.style.animationDuration = (grand ? 5 + rand(7) : 9 + rand(11)) + "s";
+      f.style.animationDelay = "-" + rand(grand ? 12 : 18) + "s";
+      f.style.setProperty("--drift", (rand(110) - 55) + "px");
+      box.appendChild(f);
+    }
+  }
+  function burst(x, y, count) {
+    if (reduceMotion) return;
+    var fx = $("fx");
+    var colors = ["#c8283c", "#f2b134", "#27a36c", "#5cc0ff", "#ffffff", "#ff7a8a"];
+    for (var i = 0; i < count; i++) {
+      var p = el("i", "bit");
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 50 + Math.random() * 150;
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      p.style.background = colors[rand(colors.length)];
+      p.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      p.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 70) + "px");
+      p.style.setProperty("--rot", rand(720) + "deg");
+      p.style.animationDelay = (Math.random() * 0.12).toFixed(2) + "s";
+      p.addEventListener("animationend", function () { this.remove(); });
+      fx.appendChild(p);
+    }
+  }
+  function burstFrom(node, count) {
+    var r = node.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, count);
+  }
+  /* ----- Grand prize celebration toolkit ----- */
+  var celebTimers = [];
+  var rainTimer = null;
+  var trailTimer = null;
+  var sleighAnim = null;
+  var fwLoop = null;
+  function later(fn, ms) { var id = setTimeout(fn, ms); celebTimers.push(id); return id; }
+  function stopCelebration() {
+    celebTimers.forEach(clearTimeout);
+    celebTimers = [];
+    if (rainTimer) { clearInterval(rainTimer); rainTimer = null; }
+    if (trailTimer) { clearInterval(trailTimer); trailTimer = null; }
+    if (fwLoop) { clearInterval(fwLoop); fwLoop = null; }
+    if (sleighAnim) { sleighAnim.cancel(); sleighAnim = null; }
+    $("sleigh").hidden = true;
+    $("fx").replaceChildren();
+    $("flash").classList.remove("flash-on");
+  }
+  function removeSelf() { this.remove(); }
+
+  var FW_GOLD = ["#ffd45e", "#ffe9a3", "#f2b134"];
+  var FW_ACCENT = ["#ffffff", "#ff8fa0", "#7fd6ff", "#9df0c0"];
+  function firework(x, y, count) {
+    if (reduceMotion) return;
+    Sound.pop();
+    var fx = $("fx");
+    var palette = [pickOne(FW_GOLD), pickOne(FW_GOLD), pickOne(FW_ACCENT)];
+    for (var i = 0; i < count; i++) {
+      var p = el("i", "fwk");
+      var ang = (i / count) * Math.PI * 2 + Math.random() * 0.25;
+      var dist = 70 + rand(120);
+      var sz = 3 + rand(5);
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      p.style.width = sz + "px";
+      p.style.height = sz + "px";
+      p.style.setProperty("--c", pickOne(palette));
+      p.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      p.style.setProperty("--dy", Math.round(Math.sin(ang) * dist) + "px");
+      p.style.animationDuration = (1 + Math.random() * 0.7).toFixed(2) + "s";
+      p.addEventListener("animationend", removeSelf);
+      fx.appendChild(p);
+    }
+    var core = el("i", "fw-core");
+    core.style.left = x + "px";
+    core.style.top = y + "px";
+    core.addEventListener("animationend", removeSelf);
+    fx.appendChild(core);
+  }
+
+  function glitterRain(ms, light) {
+    if (reduceMotion) return;
+    if (rainTimer) { clearInterval(rainTimer); rainTimer = null; }
+    var end = Date.now() + ms;
+    var per = light ? 1 : (window.innerWidth < 640 ? 1 : 3);
+    var colors = ["#ffd45e", "#ffe9a3", "#f2b134", "#fff6cf", "#ffc23d"];
+    rainTimer = setInterval(function () {
+      if (Date.now() > end) { clearInterval(rainTimer); rainTimer = null; return; }
+      var fx = $("fx");
+      for (var i = 0; i < per; i++) {
+        var g = el("i", "glit");
+        var sz = 5 + rand(9);
+        g.style.left = rand(100) + "vw";
+        g.style.width = sz + "px";
+        g.style.height = sz + "px";
+        g.style.setProperty("--c", pickOne(colors));
+        g.style.setProperty("--sway", (rand(160) - 80) + "px");
+        g.style.animationDuration = (3 + rand(30) / 10).toFixed(1) + "s";
+        g.addEventListener("animationend", removeSelf);
+        fx.appendChild(g);
+      }
+    }, light ? 260 : 140);
+  }
+
+  function sparkleField(n, target) {
+    var box = target || $("sparkles");
+    var glyphs = ["✦", "✧", "★", "✶", "✦"];
+    for (var i = 0; i < n; i++) {
+      var s = el("span", "twink", pickOne(glyphs));
+      s.style.left = (rand(112) - 6) + "%";
+      s.style.top = (rand(112) - 6) + "%";
+      s.style.fontSize = (10 + rand(22)) + "px";
+      s.style.setProperty("--d", (1.2 + rand(20) / 10) + "s");
+      s.style.animationDelay = (rand(25) / 10) + "s";
+      box.appendChild(s);
+    }
+  }
+  function shockwave() {
+    if (reduceMotion) return;
+    var box = $("sparkles");
+    for (var k = 0; k < 3; k++) {
+      var r = el("i", "ring");
+      r.style.animationDelay = (k * 0.22) + "s";
+      r.addEventListener("animationend", removeSelf);
+      box.appendChild(r);
+    }
+  }
+  function flashScreen() {
+    if (reduceMotion) return;
+    var f = $("flash");
+    f.classList.remove("flash-on");
+    void f.offsetWidth;
+    f.classList.add("flash-on");
+  }
+  /* Santa's sleigh flies across the screen, shedding gold sparkles. dir: 1 = left to right, -1 = right to left */
+  function flySleigh(dir, topVh, ms, done) {
+    if (reduceMotion || !$("sleigh").animate) return;
+    var s = $("sleigh");
+    if (trailTimer) { clearInterval(trailTimer); trailTimer = null; }
+    if (sleighAnim) { sleighAnim.cancel(); }
+    s.hidden = false;
+    Sound.sleigh();
+    s.classList.toggle("rtl", dir < 0);
+    s.style.top = Math.round(window.innerHeight * topVh / 100) + "px";
+    var w = s.offsetWidth, vw = window.innerWidth;
+    var from = dir > 0 ? -w - 30 : vw + 30;
+    var to = dir > 0 ? vw + 30 : -w - 30;
+    var mid = Math.round((from + to) / 2);
+    sleighAnim = s.animate([
+      { transform: "translate(" + from + "px, 24px) rotate(" + (dir > 0 ? -5 : 5) + "deg)" },
+      { transform: "translate(" + mid + "px, -30px) rotate(0deg)", offset: 0.5 },
+      { transform: "translate(" + to + "px, 14px) rotate(" + (dir > 0 ? 4 : -4) + "deg)" }
+    ], { duration: ms, easing: "linear" });
+    var anim = sleighAnim;
+    anim.onfinish = function () {
+      s.hidden = true;
+      if (trailTimer) { clearInterval(trailTimer); trailTimer = null; }
+      if (done) done();
+    };
+    var glyphs = ["✦", "✧", "★", "✦"];
+    trailTimer = setInterval(function () {
+      var r = s.getBoundingClientRect();
+      var fx = $("fx");
+      var count = window.innerWidth < 640 ? 1 : 2;
+      for (var i = 0; i < count; i++) {
+        var t = el("span", "trl", pickOne(glyphs));
+        var along = Math.random() * 0.55;
+        var x = dir > 0 ? r.left + r.width * along : r.right - r.width * along;
+        t.style.left = Math.round(x) + "px";
+        t.style.top = Math.round(r.top + r.height * (0.35 + Math.random() * 0.6)) + "px";
+        t.style.fontSize = (9 + rand(14)) + "px";
+        t.style.setProperty("--tx", Math.round((dir > 0 ? -1 : 1) * (20 + rand(50))) + "px");
+        t.style.setProperty("--ty", (30 + rand(70)) + "px");
+        t.addEventListener("animationend", removeSelf);
+        fx.appendChild(t);
+      }
+    }, 90);
+  }
+
+  /* Santa's sleigh flies back and forth across the screen in an endless loop */
+  function sleighLoop(i) {
+    var tops = [11, 30, 19, 38];
+    flySleigh(i % 2 === 0 ? 1 : -1, tops[i % tops.length], 8500, function () {
+      later(function () { sleighLoop(i + 1); }, 400);
+    });
+  }
+
+  /* A timed volley of fireworks and confetti, a rain of gold glitter and Santa's sleigh.
+     full = perfect score: the biggest show, which then keeps going in a loop (sleigh, fireworks, glitter).
+     Otherwise a lighter one (one sleigh pass, fewer fireworks). */
+  function celebrate(full) {
+    if (reduceMotion) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    var times = full ? [0, 280, 600, 950, 1350, 1800, 2300, 2900, 3600, 4400, 5300] : [0, 450, 1000, 1700, 2600];
+    times.forEach(function (ms, i) {
+      later(function () {
+        firework(w * (0.12 + Math.random() * 0.76), h * (0.14 + Math.random() * 0.32), full ? (i % 3 === 0 ? 30 : 22) : 20);
+        if (i % 2 === 0) burst(w * (0.1 + Math.random() * 0.8), h * 0.2, full ? 20 : 16);
+      }, ms);
+    });
+    glitterRain(full ? 9000 : 4500);
+    if (full) {
+      later(function () { glitterRain(3600000, true); }, 9200);        /* steady glitter afterwards */
+      later(function () {
+        fwLoop = setInterval(function () {                              /* a firework every couple of seconds */
+          firework(window.innerWidth * (0.1 + Math.random() * 0.8), window.innerHeight * (0.12 + Math.random() * 0.4), 22);
+        }, 2400);
+      }, 6200);
+      later(function () { sleighLoop(0); }, 700);
+    } else {
+      later(function () { flySleigh(1, 11, 8500, null); }, 700);
+    }
+  }
+
+  /* A gift icon flies from the feedback panel into its slot on the shelf */
+  function flyGift(srcEl, slot, gift, done) {
+    if (reduceMotion || !srcEl.isConnected || !srcEl.animate) { done(); return; }
+    var a = srcEl.getBoundingClientRect();
+    var b = slot.getBoundingClientRect();
+    if (b.bottom < 0 || b.top > window.innerHeight || a.width === 0) { done(); return; }
+    var f = svgIcon(gift.id, "fly");
+    f.style.left = a.left + "px";
+    f.style.top = a.top + "px";
+    f.style.width = a.width + "px";
+    f.style.height = a.height + "px";
+    document.body.appendChild(f);
+    var dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+    var dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+    var s = (b.width * 0.74) / a.width;
+    var anim = f.animate([
+      { transform: "translate(0px, 0px) scale(1) rotate(0deg)" },
+      { transform: "translate(" + Math.round(dx * 0.45) + "px, " + Math.round(dy * 0.45 - 70) + "px) scale(1.3) rotate(200deg)", offset: 0.5 },
+      { transform: "translate(" + Math.round(dx) + "px, " + Math.round(dy) + "px) scale(" + s.toFixed(3) + ") rotate(360deg)" }
+    ], { duration: 850, easing: "cubic-bezier(.4,0,.2,1)" });
+    anim.onfinish = function () { f.remove(); done(); };
+    anim.oncancel = function () { f.remove(); done(); };
+  }
+
+  /* ---------- Game state ---------- */
+  var seen = new Set();
+  var state = null;
+  var gameCounter = 0;
+
+  /* TOTAL different questions per game. A question counts as "seen" only once it has been shown, so an
+     abandoned round doesn't use them up. When the whole bank has been seen, a new cycle starts, but the
+     previous round's questions are the last ones to be reused. */
+  var prevGame = new Set();
+  function pickQuestions() {
+    var idx = BANK.map(function (_, i) { return i; });
+    var fresh = shuffle(idx.filter(function (i) { return !seen.has(i); }));
+    var chosen = fresh.slice(0, TOTAL);
+    if (chosen.length < TOTAL) {
+      seen.clear();
+      var rest = shuffle(idx.filter(function (i) { return chosen.indexOf(i) === -1; }));
+      var preferred = rest.filter(function (i) { return !prevGame.has(i); }).concat(rest.filter(function (i) { return prevGame.has(i); }));
+      chosen = chosen.concat(preferred.slice(0, TOTAL - chosen.length));
+    }
+    prevGame = new Set(chosen);
+    return { idx: chosen, qs: chosen.map(function (i) { return BANK[i]; }) };
+  }
+
+  function show(name) {
+    $("screenStart").hidden = name !== "start";
+    $("screenGame").hidden = name !== "game";
+    $("screenEnd").hidden = name !== "end";
+    $("scorePill").hidden = name !== "game";
+    $("replayBtn").hidden = name === "start";
+    document.body.classList.toggle("ending", name === "end");
+    if (name !== "end") clearFit();
+  }
+
+  function startGame() {
+    stopCelebration();
+    if (snowMode !== "normal") makeSnow("normal");
+    Sound.begin();
+    var pick = pickQuestions();
+    state = {
+      id: ++gameCounter,
+      qs: pick.qs,
+      qIdx: pick.idx,
+      i: 0, score: 0, results: [], gifts: [],
+      giftOrder: shuffle(GIFTS).slice(0, TOTAL),
+      opts: [], selected: -1, submitted: false
+    };
+    $("scoreNum").textContent = "0";
+    buildShelf();
+    show("game");
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function buildShelf() {
+    var shelf = $("shelf");
+    shelf.replaceChildren();
+    for (var i = 0; i < TOTAL; i++) {
+      var s = el("div", "slot");
+      s.setAttribute("role", "img");
+      s.setAttribute("aria-label", "Empty gift slot " + (i + 1));
+      shelf.appendChild(s);
+    }
+  }
+  function fillSlot(n, gift) {
+    var slot = $("shelf").children[n];
+    if (!slot) return;
+    slot.replaceChildren(svgIcon(gift.id));
+    slot.classList.add("filled");
+    slot.setAttribute("aria-label", "Gift " + (n + 1) + ": " + gift.name);
+  }
+
+  function updateProgress() {
+    var row = $("baubles");
+    row.replaceChildren();
+    for (var k = 0; k < TOTAL; k++) {
+      var li = el("li", "bauble");
+      if (k < state.results.length) {
+        var ok = state.results[k];
+        li.classList.add(ok ? "right" : "miss");
+        li.textContent = ok ? "✓" : "✕";
+        li.setAttribute("aria-label", "Question " + (k + 1) + ": " + (ok ? "correct" : "incorrect"));
+      } else if (k === state.i) {
+        li.classList.add("current");
+        li.setAttribute("aria-label", "Question " + (k + 1) + ": current question");
+      } else {
+        li.setAttribute("aria-label", "Question " + (k + 1) + ": not answered yet");
+      }
+      row.appendChild(li);
+    }
+    $("qDone").textContent = state.results.length + " of " + TOTAL + " completed";
+  }
+
+  function renderQuestion() {
+    var q = state.qs[state.i];
+    seen.add(state.qIdx[state.i]);
+    state.opts = q.options ? q.options.slice() : shuffle([q.a].concat(q.d));
+    state.selected = -1;
+    state.submitted = false;
+
+    $("qCount").textContent = "Question " + (state.i + 1) + " of " + TOTAL;
+    updateProgress();
+    $("qText").textContent = q.q;
+
+    var list = $("options");
+    list.replaceChildren();
+    state.opts.forEach(function (text, i) {
+      var b = el("button", "opt");
+      b.type = "button";
+      b.setAttribute("aria-pressed", "false");
+      b.appendChild(el("span", "tag", "ABCD".charAt(i)));
+      b.appendChild(el("span", "opt-text", text));
+      b.appendChild(el("span", "mark", ""));
+      b.addEventListener("click", function () { selectOption(i); });
+      list.appendChild(b);
+    });
+
+    $("hintBox").hidden = true;
+    $("hintBtn").disabled = false;
+    $("hintBtn").textContent = "Hint";
+    $("submitBtn").hidden = false;
+    $("submitBtn").disabled = true;
+    $("feedback").hidden = true;
+    $("fbGift").replaceChildren();
+
+    var card = $("qCard");
+    card.classList.remove("rise", "shake");
+    void card.offsetWidth;
+    card.classList.add("rise");
+    $("qText").focus({ preventScroll: true });
+    Sound.thinkStart();
+  }
+
+  function selectOption(i) {
+    if (state.submitted) return;
+    if (state.selected !== i) Sound.select();
+    state.selected = i;
+    Array.prototype.forEach.call($("options").children, function (b, k) {
+      b.setAttribute("aria-pressed", k === i ? "true" : "false");
+    });
+    $("submitBtn").disabled = false;
+  }
+
+  function showHint() {
+    var q = state.qs[state.i];
+    $("hintText").textContent = q.hint;
+    Sound.hint();
+    $("hintBox").hidden = false;
+    $("hintBtn").disabled = true;
+    $("hintBtn").textContent = "Hint shown";
+  }
+
+  function submitAnswer() {
+    if (state.submitted || state.selected < 0) return;
+    state.submitted = true;
+    var q = state.qs[state.i];
+    var ok = state.opts[state.selected] === q.a;
+
+    Array.prototype.forEach.call($("options").children, function (b, k) {
+      var isAnswer = state.opts[k] === q.a;
+      var mark = b.lastChild;
+      b.disabled = true;
+      b.setAttribute("aria-pressed", "false");
+      if (isAnswer) { b.classList.add("correct"); mark.textContent = "✓"; }
+      else if (k === state.selected) { b.classList.add("wrong"); mark.textContent = "✕"; }
+      else { b.classList.add("dim"); }
+    });
+
+    state.results.push(ok);
+    Sound.thinkStop();
+    if (ok) Sound.correct(); else Sound.wrong();
+    $("hintBtn").disabled = true;
+    $("submitBtn").hidden = true;
+
+    var fb = $("feedback");
+    fb.className = "feedback " + (ok ? "good" : "bad");
+    $("fbIcon").textContent = ok ? "✓" : "✕";
+    $("fbTitle").textContent = pickOne(ok ? GOOD : BAD);
+    var ans = $("fbAnswer");
+    if (ok) { ans.hidden = true; }
+    else { ans.hidden = false; ans.textContent = "The correct answer is: " + q.a; }
+    $("fbFact").textContent = q.fact;
+    $("fbSrc").href = q.src;
+
+    var giftBox = $("fbGift");
+    giftBox.replaceChildren();
+    var gw = null;
+    var earned = null, earnedIndex = -1;
+    if (ok) {
+      state.score++;
+      $("scoreNum").textContent = String(state.score);
+      earned = state.giftOrder[state.gifts.length];
+      earnedIndex = state.gifts.length;
+      state.gifts.push(earned);
+      gw = el("span", "gwrap");
+      gw.appendChild(svgIcon(earned.id));
+      giftBox.appendChild(gw);
+      var t = el("div", null, "");
+      t.appendChild(el("div", "display", "Gift unlocked: " + earned.name + "!"));
+      t.appendChild(el("div", null, earned.line));
+      giftBox.appendChild(t);
+    } else {
+      giftBox.appendChild(el("div", null, "No gift this time. The next one could be yours!"));
+    }
+
+    $("nextBtn").textContent = state.i + 1 < TOTAL ? "Next question" : "See my results";
+    fb.hidden = false;
+    updateProgress();
+
+    if (ok) {
+      burstFrom(gw, 34);
+      var gid = state.id, slot = $("shelf").children[earnedIndex], gift = earned, idx = earnedIndex;
+      var land = function () { if (state && state.id === gid) { fillSlot(idx, gift); Sound.giftLand(); } };
+      if (reduceMotion) land();
+      else setTimeout(function () {
+        if (!state || state.id !== gid) return;
+        Sound.gift();
+        flyGift(gw.firstChild, slot, gift, land);
+      }, 900);
+    } else {
+      var card = $("qCard");
+      card.classList.remove("rise", "shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    }
+    fb.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    $("nextBtn").focus({ preventScroll: true });
+  }
+
+  function nextStep() {
+    state.i++;
+    if (state.i < TOTAL) { renderQuestion(); window.scrollTo(0, 0); }
+    else finish();
+  }
+
+  /* ---------- Grand prize ---------- */
+  /* ---------- Ending page: always fits on one screen, never scrolls ---------- */
+  function clearFit() {
+    ["grandStage", "missionStage"].forEach(function (id) {
+      var c = $(id);
+      c.style.transform = ""; c.style.width = ""; c.style.maxWidth = "";
+    });
+  }
+  /* The layout is sized from the screen height already. This is the safety net: if anything still
+     doesn't fit (a very short screen, a large font setting), the card is scaled down just enough. */
+  function fitEnding() {
+    var host = $("screenEnd");
+    if (host.hidden) return;
+    var card = $("grandStage").hidden ? $("missionStage") : $("grandStage");
+    card.style.transform = ""; card.style.width = ""; card.style.maxWidth = "";
+    var availH = host.clientHeight - 2, w0 = card.offsetWidth, h0 = card.offsetHeight;
+    if (availH <= 0 || h0 <= availH) return;
+    var sc = Math.max(0.42, availH / h0);
+    for (var i = 0; i < 6; i++) {
+      card.style.maxWidth = "none";
+      card.style.width = Math.round(w0 / sc) + "px";
+      var h = card.offsetHeight;
+      if (h * sc <= availH + 1 || sc <= 0.42) break;
+      sc = Math.max(0.42, sc * (availH / (h * sc)) * 0.985);
+    }
+    card.style.transform = "scale(" + sc.toFixed(3) + ")";
+  }
+  function fitSoon() {
+    fitEnding();
+    requestAnimationFrame(function () { fitEnding(); setTimeout(fitEnding, 350); });
+  }
+
+  function setPhase(p) { $("grandStage").setAttribute("data-phase", p); }
+
+  /* Score 3 or more: the mystery gift box (phase "box"), then the result (phase "result") */
+  function showGrandStage() {
+    stopCelebration();
+    var perfect = state.score === TOTAL;
+    var card = $("grandStage");
+    $("missionStage").hidden = true;
+    card.hidden = false;
+    card.classList.toggle("is-perfect", perfect);
+    card.classList.remove("is-gold");
+    setPhase("box");
+    $("giftWrap").classList.remove("shaking", "opened");
+    $("grandTitle").textContent = "Your mystery gift box!";
+    $("grandSub").hidden = false;
+    $("tapHint").hidden = false;
+    $("giftHit").hidden = false;
+    $("crownCaption").hidden = true;
+    $("grandMsg").hidden = true;
+    $("endMsg").hidden = true;
+    var open = $("openGrand");
+    open.hidden = false;
+    open.disabled = false;
+    $("revealList").replaceChildren();
+    $("sparkles").replaceChildren();
+    sparkleField(9);
+    $("cardSparkles").replaceChildren();
+    var note = $("grandNote");
+    if (GRAND_PRIZE_NOTE) { note.textContent = GRAND_PRIZE_NOTE; note.hidden = false; }
+    else { note.hidden = true; }
+    fitSoon();
+  }
+
+  /* ---------- "ETO discovery mission" screen (score below MISSION_BELOW): no gift box ---------- */
+  function showMissionStage() {
+    stopCelebration();
+    var n = state.score;
+    $("grandStage").hidden = true;
+    $("missionStage").hidden = false;
+    $("missionScore").textContent = "You scored " + n + " out of " + TOTAL + ". Every great elf starts somewhere!";
+    var list = $("missionGifts");
+    list.replaceChildren();
+    state.gifts.forEach(function (g) {
+      var li = el("li", "prize");
+      li.appendChild(svgIcon(g.id));
+      li.appendChild(el("span", null, g.name));
+      list.appendChild(li);
+    });
+    $("missionGiftsWrap").hidden = state.gifts.length === 0;
+    var sp = $("missionSparkles");
+    sp.replaceChildren();
+    sparkleField(18, sp);
+    /* keep the festive atmosphere: snow, gold sparkles, glitter, a confetti burst and Santa's sleigh */
+    makeSnow("festive");
+    Sound.mission();
+    fitSoon();
+    var r = $("missionArt").getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height * 0.4, 44);
+    glitterRain(7000);
+    later(function () { sparkleField(10, sp); }, 2500);
+    later(function () { flySleigh(1, 11, 8500, null); }, 900);
+    $("missionTitle").focus({ preventScroll: true });
+  }
+
+  /* The collected gifts fly out of the opened box one by one into the compact gift grid */
+  function revealGifts(perfect) {
+    var list = $("revealList");
+    list.replaceChildren();
+    var items = [];
+    state.gifts.forEach(function (g) {
+      var li = el("li", "prize");
+      li.appendChild(svgIcon(g.id));
+      li.appendChild(el("span", null, g.name));
+      list.appendChild(li);
+      items.push(li);
+    });
+    $("crownCaption").hidden = !perfect;
+    fitEnding();
+    if (reduceMotion || !items.length || !items[0].animate) return items.length;
+
+    var box = $("giftWrap").getBoundingClientRect();
+    var bx = box.left + box.width / 2, by = box.top + box.height * 0.62;
+    items.forEach(function (li, i) {
+      var r = li.getBoundingClientRect();
+      var dx = Math.round(bx - (r.left + r.width / 2)), dy = Math.round(by - (r.top + r.height / 2));
+      li.animate([
+        { transform: "translate(" + dx + "px, " + dy + "px) scale(.15) rotate(-120deg)", opacity: 0 },
+        { transform: "translate(" + Math.round(dx * 0.2) + "px, " + Math.round(dy * 0.2 - 40) + "px) scale(1.25) rotate(14deg)", opacity: 1, offset: 0.62 },
+        { transform: "translate(0px, 0px) scale(1) rotate(0deg)", opacity: 1 }
+      ], { duration: 780, delay: i * 180, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" });
+      later(function () { burstFrom(li, 10); Sound.revealPing(i); }, i * 180 + 650);
+    });
+    return items.length;
+  }
+
+  /* Switch from the big mystery box to the compact result layout: score, message, gifts, buttons */
+  function toResult(perfect) {
+    setPhase("result");
+    $("grandMsg").hidden = !perfect;
+    $("endMsg").hidden = perfect;
+    if (perfect) sparkleField(30, $("cardSparkles"));
+    revealGifts(perfect);
+    fitSoon();
+    $("endTitle").focus({ preventScroll: true });
+  }
+
+  function openGrand() {
+    if ($("openGrand").disabled) return;
+    var perfect = state.score === TOTAL;
+    var wrap = $("giftWrap");
+    $("openGrand").disabled = true;
+    $("giftHit").hidden = true;
+    $("tapHint").hidden = true;
+    Sound.charge();
+
+    function reveal() {
+      wrap.classList.remove("shaking");
+      wrap.classList.add("opened");
+      $("openGrand").hidden = true;
+      $("grandSub").hidden = true;
+      $("grandTitle").textContent = perfect ? "10 out of 10!" : "Look what you earned!";
+      if (perfect) $("grandStage").classList.add("is-gold");   /* swaps to the champagne-gold look behind the golden flash */
+      Sound.boom(perfect);
+      flashScreen();
+      shockwave();
+      sparkleField(perfect ? 22 : 16);
+      makeSnow(perfect ? "grand" : "festive");
+      var r = wrap.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height * 0.4, perfect ? 70 : 50);
+      firework(r.left + r.width / 2, r.top + r.height * 0.3, perfect ? 36 : 26);
+      celebrate(perfect);
+      if (perfect) later(function () { Sound.crown(); }, 550);
+      later(function () { toResult(perfect); }, reduceMotion ? 0 : 1900);
+    }
+
+    if (reduceMotion) { reveal(); return; }
+    /* build-up: the box charges, shakes and glitters before it bursts open */
+    wrap.classList.add("shaking");
+    sparkleField(10);
+    later(function () {
+      var r = wrap.getBoundingClientRect();
+      firework(r.left + r.width / 2, r.top + r.height * 0.5, 16);
+    }, 700);
+    later(reveal, 1450);
+  }
+
+  function finish() {
+    Sound.thinkStop();
+    var score = state.score;
+    var r = RESULTS[score];
+    $("endScore").replaceChildren(document.createTextNode(String(score) + " "), el("small", null, "/ " + TOTAL));
+    $("endTitle").textContent = r.title;
+    $("endMsg").textContent = r.msg;
+    show("end");
+    window.scrollTo(0, 0);
+    if (score < MISSION_BELOW) {
+      showMissionStage();
+    } else {
+      showGrandStage();
+      $("grandTitle").focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------- Wire up ---------- */
+  $("startBtn").addEventListener("click", startGame);
+  $("againBtn").addEventListener("click", startGame);
+  $("replayBtn").addEventListener("click", startGame);
+  $("hintBtn").addEventListener("click", showHint);
+  $("submitBtn").addEventListener("click", submitAnswer);
+  $("nextBtn").addEventListener("click", nextStep);
+  $("openGrand").addEventListener("click", openGrand);
+  $("giftHit").addEventListener("click", openGrand);
+  $("missionAgain").addEventListener("click", startGame);
+  function syncSoundBtn() {
+    var m = Sound.isMuted();
+    var b = $("soundBtn");
+    b.setAttribute("aria-pressed", m ? "true" : "false");
+    b.setAttribute("aria-label", m ? "Unmute sound" : "Mute sound");
+    b.title = m ? "Sound is off. Click to turn it on." : "Sound is on. Click to mute.";
+  }
+  $("soundBtn").addEventListener("click", function () { Sound.toggle(); syncSoundBtn(); });
+  syncSoundBtn();
+
+  document.addEventListener("keydown", function (e) {
+    if (!state || $("screenGame").hidden || state.submitted) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 4) selectOption(n - 1);
+  });
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { makeBulbs(); fitEnding(); }, 200);
+  });
+
+  /* Self-check: warn in the console if the bank or gifts are ever edited incorrectly */
+  (function check() {
+    var bad = [];
+    BANK.forEach(function (q, i) {
+      var opts = q.options ? q.options : [q.a].concat(q.d || []);
+      if (opts.length !== 4 || new Set(opts).size !== 4 || opts.indexOf(q.a) === -1 || !q.hint || !q.fact || !q.src) bad.push(i + 1);
+    });
+    if (bad.length) console.warn("Trivia bank problem in question(s):", bad.join(", "));
+    if (BANK.length < TOTAL) console.warn("Not enough questions for a full game.");
+    if (new Set(GIFTS.map(function (g) { return g.id; })).size < TOTAL) console.warn("Need at least " + TOTAL + " different gifts.");
+  })();
+
+  /* Split "HO HO HO!" into letters so they can pop in one by one */
+  (function splitHo() {
+    var ho = document.querySelector(".ho");
+    var txt = ho.textContent;
+    ho.replaceChildren();
+    for (var i = 0; i < txt.length; i++) {
+      var c = txt.charAt(i);
+      var sp = el("span", c === " " ? "ch sp" : "ch", c);
+      sp.style.animationDelay = (0.45 + i * 0.08).toFixed(2) + "s";
+      ho.appendChild(sp);
+    }
+  })();
+
+  window.addEventListener("orientationchange", function () { setTimeout(fitEnding, 300); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEnding);
+  makeBulbs();
+  makeSnow("normal");
+  show("start");
+})();
+</script>
+</body>
+</html>
