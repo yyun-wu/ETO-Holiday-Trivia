@@ -723,6 +723,39 @@ body.ending .foot, body.ending .scene { display: none; }
   #missionStage .mission-score { margin-top: 4px; font-size: clamp(.82rem, 1.9dvh + .2vw, .95rem); }
   #missionStage .prize svg { width: clamp(26px, 4.8dvh, 44px); height: clamp(26px, 4.8dvh, 44px); }
 }
+
+/* ---------- Credits ---------- */
+.credits { position: relative; z-index: 4; margin-top: -18px; padding: 6px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--bank); color: #3f5870; text-align: center; font: 600 .78rem/1.5 "Nunito", system-ui, sans-serif; }
+.credits-toggle { display: none; }
+.credits-body { max-width: 60em; margin: 0 auto; }
+.credits h2 { margin: 0 0 3px; font: 700 .8rem/1.2 "Fredoka", "Trebuchet MS", system-ui, sans-serif; letter-spacing: .06em; color: #5a7088; }
+.credits ul { list-style: none; margin: 0; padding: 0; }
+.credits li { margin: 2px 0; }
+.credits li span { font-weight: 800; }
+.credits li.one-line { white-space: nowrap; overflow: hidden; }
+@media (max-width: 480px) { .credits { padding-left: 8px; padding-right: 8px; } }
+.credits a { color: #1c5a96; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.credits a:focus-visible, .credits-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* On the one-screen ending pages: a small "Credits" pill at the bottom that opens the full credits */
+body.ending .wrap { padding-bottom: 25px; }
+body.ending .credits { position: fixed; left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); z-index: 66; margin: 0; padding: 0 0 3px; background: none; pointer-events: none; }
+body.ending .credits-toggle {
+  display: inline-flex; align-items: center; pointer-events: auto; cursor: pointer; justify-content: center; position: relative; padding: 0; width: 22px; height: 22px;
+  border: 1px solid rgba(21,50,74,.3); border-radius: 999px; background: rgba(255,255,255,.88); color: #3f5870;
+  font: 700 .72rem/1.2 "Nunito", system-ui, sans-serif; letter-spacing: .04em; box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+body.ending .credits-toggle:hover { background: #ffffff; }
+body.ending .credits-toggle svg { width: 14px; height: 14px; }
+body.ending .credits-toggle::after { content: ""; position: absolute; inset: -9px; }
+body.ending .credits-body {
+  display: none; position: absolute; left: 50%; bottom: calc(100% - 2px); transform: translateX(-50%); pointer-events: auto;
+  width: min(720px, calc(100vw - 24px)); padding: 12px 12px 14px; border-radius: 14px; text-align: left;
+  background: var(--bank); border: 1px solid var(--bank-line); box-shadow: 0 10px 30px rgba(0,0,0,.28);
+}
+body.ending .credits.open .credits-body { display: block; }
+body.ending .credits h2 { text-align: center; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   #snow { display: none; }
@@ -961,12 +994,12 @@ body.ending .foot, body.ending .scene { display: none; }
         <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
       </div>
       <h1 id="startTitle" tabindex="-1">ETO Holiday Trivia</h1>
-      <p class="lead">Ten festive questions about the Education Technology Office at U of T Engineering. Every correct answer unlocks a different holiday gift!</p>
+      <p class="lead">Ten festive questions about the Education Technology Office at U of T Engineering. Every correct answer unlocks a different virtual holiday charm!</p>
       <ul class="how">
         <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pick"/></svg><span>Pick an answer, then press Submit.</span></li>
         <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-hint"/></svg><span>Stuck? Every question has a Hint.</span></li>
-        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-present"/></svg><span>Every correct answer unlocks a different holiday gift.</span></li>
-        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-stocking"/></svg><span>Get all 10 right to win a huge grand prize!</span></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-present"/></svg><span>Every correct answer unlocks a different virtual holiday charm!</span></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-stocking"/></svg><span>Get all 10 right to unlock a special virtual holiday bonus!</span></li>
       </ul>
       <button class="btn" id="startBtn" type="button">Start playing</button>
     </section>
@@ -1065,7 +1098,7 @@ body.ending .foot, body.ending .scene { display: none; }
 
       <div class="msg-block" id="msgBlock">
         <div class="grand-msg" id="grandMsg" hidden tabindex="-1" aria-live="polite">
-          <p><span class="ho">HO HO HO!</span> You did it! You’re an ETO Christmas Superstar! A special holiday surprise is waiting for you!</p>
+          <p><span class="ho">HO HO HO!</span> You did it! You’re an ETO Christmas Superstar! The grand bonus Christmas crown is yours!</p>
           <p class="grand-note" id="grandNote" hidden></p>
         </div>
         <p class="msg" id="endMsg" hidden></p>
@@ -1118,7 +1151,6 @@ body.ending .foot, body.ending .scene { display: none; }
   </div>
   </main>
 
-  <p class="foot">Trivia drawn from public content on <a href="https://edtech.engineering.utoronto.ca/" target="_blank" rel="noopener noreferrer">edtech.engineering.utoronto.ca</a> as of December 2026.</p>
 </div>
 
 <div class="scene" aria-hidden="true">
@@ -1134,6 +1166,18 @@ body.ending .foot, body.ending .scene { display: none; }
   </div>
   <div class="bank"></div>
 </div>
+<footer class="credits" id="credits" aria-labelledby="creditsTitle">
+  <button class="credits-toggle" id="creditsToggle" type="button" aria-expanded="false" aria-controls="creditsBody" aria-label="Show credits" title="Credits"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.5" fill="currentColor"/></svg></button>
+  <div class="credits-body" id="creditsBody">
+    <h2 id="creditsTitle" class="sr-only">Credits</h2>
+    <ul>
+      <li><span>Designed by:</span> University of Toronto FASE EdTech Office</li>
+      <li><span>Developed and coded by:</span> Claude Sonnet 5.5 (Anthropic)</li>
+      <li class="one-line"><span>Trivia content:</span> Drawn from publicly available content on the <a href="https://edtech.engineering.utoronto.ca/" target="_blank" rel="noopener noreferrer">FASE EdTech website</a>, as of December 2026.</li>
+    </ul>
+  </div>
+</footer>
+
 
 <script>
 var SITE = "https://edtech.engineering.utoronto.ca/";
@@ -1500,12 +1544,100 @@ var BANK = [
     src: SRC.blog
   },
   {
-    q: "The Start Strong: Learning Together sessions for Fall 2026 were offered in person in the ETO Studio and online using which platform?",
+    q: "The Start Strong: Learning Together sessions for Winter 2027 are offered in person in the ETO Studio and online using which platform?",
     a: "MS Teams",
     d: ["Zoom", "Google Meet", "Webex"],
     hint: "It’s the same kind of platform MADE started on back in 2021.",
-    fact: "The Fall 2026 sessions were offered online via MS Teams and in person in the ETO Studio. (The Winter 2026 edition used Zoom.)",
-    src: SRC.startFall26
+    fact: "The Winter 2027 sessions are offered online via MS Teams and in person in the ETO Studio (BA 3116, Bahen Centre). (The Winter 2026 edition used Zoom.)",
+    src: SITE + "start-strong-learning-together-sessions-winter-2027-edition/"
+  },
+  {
+    q: "In the ETO’s video of the 2026 LEGO Day Challenge, what did first-year students’ LEGO contraptions have to do?",
+    a: "Stay intact while travelling down a zipline",
+    d: ["Float across a swimming pool", "Roll down a ramp and ring a bell", "Lift a textbook off a table"],
+    hint: "Picture a cable stretched across the room, with gravity doing the rest of the work.",
+    fact: "As part of International LEGO Day, over 200 participants designed and built LEGO contraptions in the Engineering Library. The challenge was to build something that stayed intact while travelling down a zipline.",
+    src: SITE + "project-catalog/2026-lego-day-challenge/"
+  },
+  {
+    q: "How many cameras did the ETO use to film the LEGO Day Challenge?",
+    options: ["One", "Two", "Four", "Six"],
+    a: "Two",
+    hint: "Think of one camera for the wide view and another to catch the close-ups.",
+    fact: "The ETO led a two-camera video production, capturing b-roll footage of the challenge along with interviews with key organizers.",
+    src: SITE + "project-catalog/2026-lego-day-challenge/"
+  },
+  {
+    q: "The FASE to Face videos promoted which EdTech Workshop?",
+    a: "EdTech Workshop 2022: CTRL + Shift",
+    d: ["EdTech Workshop 2022: ALT + Enter", "EdTech Workshop 2022: ESC + Home", "EdTech Workshop 2022: TAB + Space"],
+    hint: "It was the ETO’s second video series leading up to an EdTech Workshop.",
+    fact: "FASE to Face was produced as part of the promotional strategy for EdTech Workshop 2022: CTRL + Shift. It is the ETO’s second video series in the lead-up to a workshop (after FASETime).",
+    src: SITE + "project-catalog/fase-to-face-edtech-workshop-speaker-video-series/"
+  },
+  {
+    q: "Working Safely with Sharps was recognized with which award?",
+    a: "A 2025 MAPLE Media Award (Excellence)",
+    d: ["A Juno Award", "A Golden Globe", "The Stanley Cup"],
+    hint: "The award’s name features a famous Canadian tree.",
+    fact: "The project page displays a “MAPLE Media Awards 2025 Winner, Excellence” badge.",
+    src: SITE + "project-catalog/working-safely-with-sharps/"
+  },
+  {
+    q: "Which software did the ETO use to design the introductory video sequence for “Meet a Design Expert”?",
+    a: "After Effects",
+    d: ["Excel", "Notepad", "Paint"],
+    hint: "It is well known for motion graphics and visual effects.",
+    fact: "The ETO designed an introductory video sequence using After Effects, advised the host and guests on self-recording, and edited the final product.",
+    src: SITE + "project-catalog/meet-a-design-expert/"
+  },
+  {
+    q: "How was Prof. Alan Chong’s “Two Quick Tips for Better Presentations” video filmed?",
+    a: "In the ETO studio with a greenscreen and a teleprompter",
+    d: ["On a moving train with a handheld phone and a microphone", "In a lecture hall with a smartphone and a tripod", "Over a video call with a basic webcam and no editing"],
+    hint: "A teleprompter helps a speaker stay on script.",
+    fact: "The video was filmed in the ETO studio using a greenscreen and teleprompter, and the ETO redesigned the slides to suit the video format.",
+    src: SITE + "project-catalog/two-quick-tips-for-better-presentations/"
+  },
+  {
+    q: "How did Prof. Samin Aref demonstrate integer optimization in his MIE1653 video produced by the ETO?",
+    a: "By cutting an onion",
+    d: ["By untangling Christmas lights", "By wrapping a gift", "By decorating gingerbread cookies"],
+    hint: "It is a kitchen task that might make you tear up.",
+    fact: "Prof. Aref wanted an educational video demonstrating integer optimization via onion cutting. It was recorded at the ETO Studio, and the ETO handled post-production and motion graphics.",
+    src: SITE + "project-catalog/mie1653-integer-optimization-demonstration/"
+  },
+  {
+    q: "How long is each Start Strong: Learning Together session in the Winter 2027 edition?",
+    options: ["15 minutes", "30 minutes", "60 minutes", "90 minutes"],
+    a: "30 minutes",
+    hint: "Short enough to fit into a coffee break.",
+    fact: "All of the Winter 2027 sessions are 30 minutes long and combine demonstrations, hands-on activities, and time to ask questions.",
+    src: SITE + "start-strong-learning-together-sessions-winter-2027-edition/"
+  },
+  {
+    q: "What is the maximum number of participants in each Winter 2027 Start Strong session?",
+    options: ["5", "10", "25", "50"],
+    a: "10",
+    hint: "Small groups make individual support possible.",
+    fact: "Registration is required, and each session is limited to 10 participants to allow for individualized support.",
+    src: SITE + "start-strong-learning-together-sessions-winter-2027-edition/"
+  },
+  {
+    q: "What do the Start Strong: Learning Together sessions in the Winter 2027 series focus on?",
+    a: "Quercus and Crowdmark course and assessment setup",
+    d: ["Poster design and website building for events", "Lightboard video filming and editing for lectures", "Podcast production and on-camera interview skills"],
+    hint: "Think of everything needed to get a course ready for the term, from setting it up to marking it.",
+    fact: "The Winter 2027 sessions help instructors set up their Quercus courses and assessments, covering course organization, assessment and grading in both Quercus and Crowdmark, and communication with students.",
+    src: SITE + "start-strong-learning-together-sessions-winter-2027-edition/"
+  },
+  {
+    q: "If you can’t attend a Winter 2027 Start Strong session, what does the ETO suggest?",
+    a: "Book a consultation",
+    d: ["Watch the recording the next day", "Wait until next winter", "Ask Santa for a replay"],
+    hint: "Think of the ETO’s one-on-one service.",
+    fact: "The sessions are interactive and are not recorded. If you can’t make a session and are interested in the topic, the ETO asks you to book a consultation.",
+    src: SITE + "start-strong-learning-together-sessions-winter-2027-edition/"
   }
 ];
 </script>
@@ -2181,11 +2313,89 @@ var BANK = [
   var state = null;
   var gameCounter = 0;
 
-  /* TOTAL different questions per game. A question counts as "seen" only once it has been shown, so an
-     abandoned round doesn't use them up. When the whole bank has been seen, a new cycle starts, but the
-     previous round's questions are the last ones to be reused. */
   var prevGame = new Set();
+
+  /* ---------- Question categories ----------
+     Each number is a question's position in BANK (1 = the first question).
+     "key" categories are always represented: every game has one question from each of them.
+     The other questions come from the remaining categories, which take turns so that all of them
+     get a fair share of games over time. If you add questions to BANK, add their numbers here. */
+  var CATEGORIES = [
+    { name: "About the ETO", items: [1, 2] },
+    { name: "Start Strong", items: [3, 4, 5] },
+    { name: "ETO Services", key: true, items: [6, 7, 8] },
+    { name: "Lightboard videos", items: [9, 10, 11] },
+    { name: "MADE for U of T Podcast", key: true, items: [12, 13, 14, 15, 16, 17, 18, 19] },
+    { name: "Tech tool comparison tables", items: [20, 21, 22] },
+    { name: "Quercus updates", items: [23, 24, 25, 26] },
+    { name: "Blog and newsletter", items: [27, 28, 29, 30] },
+    { name: "Services, studio and project look-up", items: [31, 32, 33, 34, 35] },
+    { name: "Faculty Question of the Week", items: [36, 37, 38, 39] },
+    { name: "Conferences and blog posts", items: [40, 41] },
+    { name: "Project Catalog (newly added)", key: true, items: [43, 44, 45, 46, 47, 48, 49] },
+    { name: "Start Strong Winter 2027 Sessions (newly added)", key: true, items: [42, 50, 51, 52, 53] }
+  ];
+
+  var otherBag = [];   // non-key categories still waiting for their turn in the current rotation
+
+  /* The categories as lists of BANK positions (0-based), or null if the table above doesn't match BANK
+     exactly (every question must be in one category, and only one). */
+  function categoryItems() {
+    var used = {}, count = 0, out = [];
+    for (var c = 0; c < CATEGORIES.length; c++) {
+      var items = CATEGORIES[c].items.map(function (n) { return n - 1; });
+      for (var k = 0; k < items.length; k++) {
+        if (items[k] < 0 || items[k] >= BANK.length || used[items[k]]) return null;
+        used[items[k]] = true; count++;
+      }
+      out.push(items);
+    }
+    return count === BANK.length ? out : null;
+  }
+
+  /* One question from a category: one that hasn't been shown yet. When the whole category has been
+     shown, it starts a new cycle, and the question from the previous game is the last to come back. */
+  function pickFromCategory(items) {
+    var fresh = items.filter(function (i) { return !seen.has(i); });
+    if (!fresh.length) {
+      items.forEach(function (i) { seen.delete(i); });
+      fresh = items.filter(function (i) { return !prevGame.has(i); });
+      if (!fresh.length) fresh = items.slice();
+    }
+    return fresh[rand(fresh.length)];
+  }
+
+  /* n different categories from "pool", taking turns: every category is used once before any is used
+     again, so over time they all appear equally often. */
+  function drawOtherCategories(pool, n) {
+    var out = [];
+    while (out.length < n) {
+      if (!otherBag.length) otherBag = shuffle(pool.slice());
+      var pos = -1;
+      for (var k = 0; k < otherBag.length; k++) { if (out.indexOf(otherBag[k]) === -1) { pos = k; break; } }
+      if (pos === -1) { otherBag = shuffle(pool.slice()); continue; }
+      out.push(otherBag.splice(pos, 1)[0]);
+    }
+    return out;
+  }
+
+  /* TOTAL different questions per game: one from each key category, the rest from other categories
+     in rotation. A question counts as "seen" only once it has been shown, so an abandoned round
+     doesn't use them up. */
   function pickQuestions() {
+    var cats = categoryItems(), keyIds = [], otherIds = [];
+    CATEGORIES.forEach(function (c, i) { (c.key ? keyIds : otherIds).push(i); });
+    var nOther = TOTAL - keyIds.length;
+    if (!cats || nOther < 0 || nOther > otherIds.length) return pickQuestionsLegacy();
+    var chosen = shuffle(keyIds.concat(drawOtherCategories(otherIds, nOther)).map(function (c) { return pickFromCategory(cats[c]); }));
+    prevGame = new Set(chosen);
+    return { idx: chosen, qs: chosen.map(function (i) { return BANK[i]; }) };
+  }
+
+  /* Plain selection with no categories. Used only if the category table above doesn't match BANK.
+     When the whole bank has been seen, a new cycle starts, but the previous round's questions are
+     the last ones to be reused. */
+  function pickQuestionsLegacy() {
     var idx = BANK.map(function (_, i) { return i; });
     var fresh = shuffle(idx.filter(function (i) { return !seen.has(i); }));
     var chosen = fresh.slice(0, TOTAL);
@@ -2199,6 +2409,29 @@ var BANK = [
     return { idx: chosen, qs: chosen.map(function (i) { return BANK[i]; }) };
   }
 
+  /* The "Trivia content" credit always stays on one line: if the space is too narrow, its font size
+     shrinks just enough to fit (it never wraps and never scrolls sideways). */
+  function fitCreditsLine() {
+    var li = document.querySelector("#creditsBody li.one-line");
+    if (!li || li.offsetParent === null) return;          // not showing (credits panel closed)
+    li.style.fontSize = "";
+    var avail = li.clientWidth, need = li.scrollWidth;
+    if (need <= avail) return;
+    var size = parseFloat(window.getComputedStyle(li).fontSize) * avail / need;
+    li.style.fontSize = (Math.floor(size * 100) / 100) + "px";
+    for (var n = 0; n < 5 && li.scrollWidth > li.clientWidth; n++) {
+      size *= 0.97;
+      li.style.fontSize = (Math.floor(size * 100) / 100) + "px";
+    }
+  }
+
+  function closeCredits() {
+    var c = $("credits");
+    if (!c) return;
+    c.classList.remove("open");
+    $("creditsToggle").setAttribute("aria-expanded", "false");
+  }
+
   function show(name) {
     $("screenStart").hidden = name !== "start";
     $("screenGame").hidden = name !== "game";
@@ -2206,7 +2439,19 @@ var BANK = [
     $("scorePill").hidden = name !== "game";
     $("replayBtn").hidden = name === "start";
     document.body.classList.toggle("ending", name === "end");
-    if (name !== "end") clearFit();
+    if (name !== "end") { clearFit(); closeCredits(); }
+    fitCreditsLine();
+  }
+
+  /* Answer options for one question, in a fresh random order every game (number and date questions
+     too). A question that has been shown before never repeats its previous order. */
+  var lastOptOrder = {};
+  function shuffledOptions(bankIdx, q) {
+    var all = q.options ? q.options : [q.a].concat(q.d);
+    var out, key, tries = 0;
+    do { out = shuffle(all); key = out.join("\u0001"); tries++; } while (tries < 25 && lastOptOrder[bankIdx] === key);
+    lastOptOrder[bankIdx] = key;
+    return out;
   }
 
   function startGame() {
@@ -2218,6 +2463,7 @@ var BANK = [
       id: ++gameCounter,
       qs: pick.qs,
       qIdx: pick.idx,
+      optLists: pick.qs.map(function (q, k) { return shuffledOptions(pick.idx[k], q); }),
       i: 0, score: 0, results: [], gifts: [],
       giftOrder: shuffle(GIFTS).slice(0, TOTAL),
       opts: [], selected: -1, submitted: false
@@ -2271,7 +2517,7 @@ var BANK = [
   function renderQuestion() {
     var q = state.qs[state.i];
     seen.add(state.qIdx[state.i]);
-    state.opts = q.options ? q.options.slice() : shuffle([q.a].concat(q.d));
+    state.opts = state.optLists && state.optLists[state.i] ? state.optLists[state.i].slice() : shuffle(q.options ? q.options : [q.a].concat(q.d));
     state.selected = -1;
     state.submitted = false;
 
@@ -2614,6 +2860,16 @@ var BANK = [
   $("nextBtn").addEventListener("click", nextStep);
   $("openGrand").addEventListener("click", openGrand);
   $("giftHit").addEventListener("click", openGrand);
+  $("creditsToggle").addEventListener("click", function () {
+    var open = !$("credits").classList.contains("open");
+    $("credits").classList.toggle("open", open);
+    $("creditsToggle").setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) fitCreditsLine();
+  });
+  document.addEventListener("click", function (e) {
+    if ($("credits").classList.contains("open") && !$("credits").contains(e.target)) closeCredits();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCredits(); });
   $("missionAgain").addEventListener("click", startGame);
   function syncSoundBtn() {
     var m = Sound.isMuted();
@@ -2635,8 +2891,11 @@ var BANK = [
   var resizeTimer;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { makeBulbs(); fitEnding(); }, 200);
+    resizeTimer = setTimeout(function () { makeBulbs(); fitEnding(); fitCreditsLine(); }, 200);
   });
+
+  fitCreditsLine();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCreditsLine);
 
   /* Self-check: warn in the console if the bank or gifts are ever edited incorrectly */
   (function check() {
@@ -2647,6 +2906,7 @@ var BANK = [
     });
     if (bad.length) console.warn("Trivia bank problem in question(s):", bad.join(", "));
     if (BANK.length < TOTAL) console.warn("Not enough questions for a full game.");
+    if (!categoryItems()) console.warn("Question categories don't match the bank: add every question's number to CATEGORIES. Plain random selection is used until then.");
     if (new Set(GIFTS.map(function (g) { return g.id; })).size < TOTAL) console.warn("Need at least " + TOTAL + " different gifts.");
   })();
 
